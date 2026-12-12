@@ -260,10 +260,10 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY" parent="1" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fillColor=none;strokeColor=#4f6b85;html=1;whiteSpace=wrap;overflow=hidden;" vertex="1">
-          <mxGeometry height="450" width="340" x="1105" y="-40" as="geometry" />
+          <mxGeometry height="450" width="395" x="1105" y="-40" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_0" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="30" width="340" as="geometry" />
+          <mxGeometry height="30" width="395" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_0_cell_0" parent="tbl_PROPERTY_row_0" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#d8e6f1;strokeColor=#4f6b85;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=12;" value="PROPERTY" vertex="1">
           <mxGeometry height="30" width="146" as="geometry">
@@ -271,12 +271,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_0_cell_1" parent="tbl_PROPERTY_row_0" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#d8e6f1;strokeColor=#4f6b85;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=12;" value="" vertex="1">
-          <mxGeometry height="30" width="194" x="146" as="geometry">
-            <mxRectangle height="30" width="194" as="alternateBounds" />
+          <mxGeometry height="30" width="249" x="146" as="geometry">
+            <mxRectangle height="30" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_1" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="340" y="30" as="geometry" />
+          <mxGeometry height="26" width="395" y="30" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_1_cell_0" parent="tbl_PROPERTY_row_1" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="PK id" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
@@ -284,12 +284,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_1_cell_1" parent="tbl_PROPERTY_row_1" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="BIGINT" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_2" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="340" y="56" as="geometry" />
+          <mxGeometry height="26" width="395" y="56" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_2_cell_0" parent="tbl_PROPERTY_row_2" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="FK host_id" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
@@ -297,12 +297,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_2_cell_1" parent="tbl_PROPERTY_row_2" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="BIGINT → USER.id NOT NULL" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_3" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="340" y="82" as="geometry" />
+          <mxGeometry height="26" width="395" y="82" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_3_cell_0" parent="tbl_PROPERTY_row_3" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="FK cancellation_policy_id" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
@@ -310,12 +310,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_3_cell_1" parent="tbl_PROPERTY_row_3" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="BIGINT → CANCELLATION_POLICY.id" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_4" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="340" y="108" as="geometry" />
+          <mxGeometry height="26" width="395" y="108" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_4_cell_0" parent="tbl_PROPERTY_row_4" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="name" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
@@ -323,12 +323,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_4_cell_1" parent="tbl_PROPERTY_row_4" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="VARCHAR(150) NOT NULL" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_5" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="340" y="134" as="geometry" />
+          <mxGeometry height="26" width="395" y="134" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_5_cell_0" parent="tbl_PROPERTY_row_5" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="description" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
@@ -336,25 +336,25 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_5_cell_1" parent="tbl_PROPERTY_row_5" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="TEXT NULL" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_6" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="340" y="160" as="geometry" />
+          <mxGeometry height="26" width="395" y="160" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_6_cell_0" parent="tbl_PROPERTY_row_6" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="property_type" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
             <mxRectangle height="26" width="146" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="tbl_PROPERTY_row_6_cell_1" parent="tbl_PROPERTY_row_6" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="VARCHAR(20) — HOTEL / APARTMENT" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+        <mxCell id="tbl_PROPERTY_row_6_cell_1" parent="tbl_PROPERTY_row_6" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="VARCHAR(20) NOT NULL HOTEL / APARTMENT&amp;nbsp;" vertex="1">
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_7" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="340" y="186" as="geometry" />
+          <mxGeometry height="26" width="395" y="186" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_7_cell_0" parent="tbl_PROPERTY_row_7" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="address_line" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
@@ -362,12 +362,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_7_cell_1" parent="tbl_PROPERTY_row_7" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="VARCHAR(255) NOT NULL" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="jyT9T9_AEhAfWrESzX4n-40" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" vertex="1">
-          <mxGeometry height="26" width="340" y="212" as="geometry" />
+          <mxGeometry height="26" width="395" y="212" as="geometry" />
         </mxCell>
         <mxCell id="jyT9T9_AEhAfWrESzX4n-41" parent="jyT9T9_AEhAfWrESzX4n-40" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="postal_code" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
@@ -375,12 +375,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="jyT9T9_AEhAfWrESzX4n-42" parent="jyT9T9_AEhAfWrESzX4n-40" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="VARCHAR(20) NOT NULL" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_8" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="340" y="238" as="geometry" />
+          <mxGeometry height="26" width="395" y="238" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_8_cell_0" parent="tbl_PROPERTY_row_8" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="city" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
@@ -388,12 +388,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_8_cell_1" parent="tbl_PROPERTY_row_8" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="VARCHAR(100) NOT NULL" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_9" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="340" y="264" as="geometry" />
+          <mxGeometry height="26" width="395" y="264" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_9_cell_0" parent="tbl_PROPERTY_row_9" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="country_code" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
@@ -401,12 +401,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_9_cell_1" parent="tbl_PROPERTY_row_9" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="CHAR(2) NOT NULL" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="jyT9T9_AEhAfWrESzX4n-43" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" vertex="1">
-          <mxGeometry height="26" width="340" y="290" as="geometry" />
+          <mxGeometry height="26" width="395" y="290" as="geometry" />
         </mxCell>
         <mxCell id="jyT9T9_AEhAfWrESzX4n-44" parent="jyT9T9_AEhAfWrESzX4n-43" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="state_province&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
@@ -414,12 +414,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="jyT9T9_AEhAfWrESzX4n-45" parent="jyT9T9_AEhAfWrESzX4n-43" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="VARCHAR(100) NULL" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_10" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="340" y="316" as="geometry" />
+          <mxGeometry height="26" width="395" y="316" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_10_cell_0" parent="tbl_PROPERTY_row_10" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="latitude" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
@@ -427,12 +427,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_10_cell_1" parent="tbl_PROPERTY_row_10" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="DECIMAL(9,6) NULL" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_11" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="340" y="342" as="geometry" />
+          <mxGeometry height="26" width="395" y="342" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_11_cell_0" parent="tbl_PROPERTY_row_11" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="longitude" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
@@ -440,12 +440,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_11_cell_1" parent="tbl_PROPERTY_row_11" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="DECIMAL(9,6) NULL" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_12" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="340" y="368" as="geometry" />
+          <mxGeometry height="26" width="395" y="368" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_12_cell_0" parent="tbl_PROPERTY_row_12" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="status" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
@@ -453,12 +453,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_12_cell_1" parent="tbl_PROPERTY_row_12" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="VARCHAR(20) — PENDING / APPROVED / REJECTED / SUSPENDED / INACTIVE" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_13" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="340" y="394" as="geometry" />
+          <mxGeometry height="26" width="395" y="394" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_13_cell_0" parent="tbl_PROPERTY_row_13" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="created_at" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
@@ -466,12 +466,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_13_cell_1" parent="tbl_PROPERTY_row_13" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="&lt;span&gt;&lt;/span&gt;&lt;code dir=&quot;ltr&quot;&gt;TIMESTAMPTZ&lt;/code&gt;&lt;span&gt;&lt;/span&gt;" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_14" parent="tbl_PROPERTY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="340" y="420" as="geometry" />
+          <mxGeometry height="26" width="395" y="420" as="geometry" />
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_14_cell_0" parent="tbl_PROPERTY_row_14" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="updated_at" vertex="1">
           <mxGeometry height="26" width="146" as="geometry">
@@ -479,8 +479,8 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_row_14_cell_1" parent="tbl_PROPERTY_row_14" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="&lt;span&gt;&lt;/span&gt;&lt;code dir=&quot;ltr&quot;&gt;TIMESTAMPTZ&lt;/code&gt;&lt;span&gt;&lt;/span&gt;" vertex="1">
-          <mxGeometry height="26" width="194" x="146" as="geometry">
-            <mxRectangle height="26" width="194" as="alternateBounds" />
+          <mxGeometry height="26" width="249" x="146" as="geometry">
+            <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_PROPERTY_IMAGE" parent="1" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fillColor=none;strokeColor=#4f6b85;html=1;whiteSpace=wrap;overflow=hidden;" vertex="1">

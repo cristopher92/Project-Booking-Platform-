@@ -14,7 +14,7 @@
           <mxGeometry height="530" width="840" x="-380" y="-510" as="geometry" />
         </mxCell>
         <mxCell id="area_booking" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;align=left;verticalAlign=top;fillColor=#fff5e6;strokeColor=#9aa7b2;fontColor=#34495e;dashed=1;spacingLeft=14;spacingTop=10;fontStyle=1;" value="PRENOTAZIONI" vertex="1">
-          <mxGeometry height="1090" width="1230" x="700" y="410" as="geometry" />
+          <mxGeometry height="1090" width="1370" x="560" y="410" as="geometry" />
         </mxCell>
         <mxCell id="tbl_USER" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fillColor=none;strokeColor=#4f6b85;html=1;whiteSpace=wrap;overflow=hidden;" vertex="1">
           <mxGeometry height="318" width="300" x="230" y="80" as="geometry" />
@@ -400,7 +400,7 @@
             <mxRectangle height="26" width="146" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="tbl_PROPERTY_row_9_cell_1" parent="tbl_PROPERTY_row_9" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="CHAR(2) NOT NULL" vertex="1">
+        <mxCell id="tbl_PROPERTY_row_9_cell_1" parent="tbl_PROPERTY_row_9" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="VARCHAR(2) NOT NULL" vertex="1">
           <mxGeometry height="26" width="249" x="146" as="geometry">
             <mxRectangle height="26" width="249" as="alternateBounds" />
           </mxGeometry>
@@ -700,89 +700,125 @@
             <mxRectangle height="50" width="170" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="tbl_CANCELLATION_POLICY" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fillColor=none;strokeColor=#4f6b85;html=1;whiteSpace=wrap;overflow=hidden;" vertex="1">
-          <mxGeometry height="238" width="250" x="720.9" y="796.44" as="geometry" />
+        <mxCell id="tbl_CANCELLATION_POLICY" parent="1" style="shape=table;startSize=4;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fillColor=none;strokeColor=#4f6b85;html=1;whiteSpace=wrap;overflow=hidden;" vertex="1">
+          <mxGeometry height="258" width="391.2" x="600" y="140" as="geometry" />
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_0" parent="tbl_CANCELLATION_POLICY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="30" width="250" as="geometry" />
+          <mxGeometry height="30" width="391.2" y="4" as="geometry" />
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_0_cell_0" parent="tbl_CANCELLATION_POLICY_row_0" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#d8e6f1;strokeColor=#4f6b85;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=12;" value="CANCELLATION_POLICY" vertex="1">
-          <mxGeometry height="30" width="108" as="geometry" />
+          <mxGeometry height="30" width="180" as="geometry">
+            <mxRectangle height="30" width="180" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_0_cell_1" parent="tbl_CANCELLATION_POLICY_row_0" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#d8e6f1;strokeColor=#4f6b85;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=12;" value="" vertex="1">
-          <mxGeometry height="30" width="142" x="108" as="geometry" />
+          <mxGeometry height="30" width="211" x="180" as="geometry">
+            <mxRectangle height="30" width="211" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_1" parent="tbl_CANCELLATION_POLICY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="250" y="30" as="geometry" />
+          <mxGeometry height="26" width="391.2" y="34" as="geometry" />
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_1_cell_0" parent="tbl_CANCELLATION_POLICY_row_1" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="PK id" vertex="1">
-          <mxGeometry height="26" width="108" as="geometry" />
+          <mxGeometry height="26" width="180" as="geometry">
+            <mxRectangle height="26" width="180" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_1_cell_1" parent="tbl_CANCELLATION_POLICY_row_1" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="BIGINT" vertex="1">
-          <mxGeometry height="26" width="142" x="108" as="geometry" />
+          <mxGeometry height="26" width="211" x="180" as="geometry">
+            <mxRectangle height="26" width="211" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_2" parent="tbl_CANCELLATION_POLICY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="250" y="56" as="geometry" />
+          <mxGeometry height="26" width="391.2" y="60" as="geometry" />
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_2_cell_0" parent="tbl_CANCELLATION_POLICY_row_2" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="name" vertex="1">
-          <mxGeometry height="26" width="108" as="geometry" />
+          <mxGeometry height="26" width="180" as="geometry">
+            <mxRectangle height="26" width="180" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_2_cell_1" parent="tbl_CANCELLATION_POLICY_row_2" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="VARCHAR(100) NOT NULL" vertex="1">
-          <mxGeometry height="26" width="142" x="108" as="geometry" />
+          <mxGeometry height="26" width="211" x="180" as="geometry">
+            <mxRectangle height="26" width="211" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_3" parent="tbl_CANCELLATION_POLICY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="250" y="82" as="geometry" />
+          <mxGeometry height="26" width="391.2" y="86" as="geometry" />
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_3_cell_0" parent="tbl_CANCELLATION_POLICY_row_3" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="description" vertex="1">
-          <mxGeometry height="26" width="108" as="geometry" />
+          <mxGeometry height="26" width="180" as="geometry">
+            <mxRectangle height="26" width="180" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_3_cell_1" parent="tbl_CANCELLATION_POLICY_row_3" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="TEXT NULL" vertex="1">
-          <mxGeometry height="26" width="142" x="108" as="geometry" />
+          <mxGeometry height="26" width="211" x="180" as="geometry">
+            <mxRectangle height="26" width="211" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_4" parent="tbl_CANCELLATION_POLICY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="250" y="108" as="geometry" />
+          <mxGeometry height="38" width="391.2" y="112" as="geometry" />
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_4_cell_0" parent="tbl_CANCELLATION_POLICY_row_4" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="free_cancellation_hours" vertex="1">
-          <mxGeometry height="26" width="108" as="geometry" />
+          <mxGeometry height="38" width="180" as="geometry">
+            <mxRectangle height="38" width="180" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_4_cell_1" parent="tbl_CANCELLATION_POLICY_row_4" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="INT NOT NULL DEFAULT 0" vertex="1">
-          <mxGeometry height="26" width="142" x="108" as="geometry" />
+          <mxGeometry height="38" width="211" x="180" as="geometry">
+            <mxRectangle height="38" width="211" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_5" parent="tbl_CANCELLATION_POLICY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="250" y="134" as="geometry" />
+          <mxGeometry height="30" width="391.2" y="150" as="geometry" />
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_5_cell_0" parent="tbl_CANCELLATION_POLICY_row_5" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="version" vertex="1">
-          <mxGeometry height="26" width="108" as="geometry" />
+          <mxGeometry height="30" width="180" as="geometry">
+            <mxRectangle height="30" width="180" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_5_cell_1" parent="tbl_CANCELLATION_POLICY_row_5" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="INT NOT NULL DEFAULT 1 — NEW ROW PER VERSION; IMMUTABLE AFTER USE" vertex="1">
-          <mxGeometry height="26" width="142" x="108" as="geometry" />
+          <mxGeometry height="30" width="211" x="180" as="geometry">
+            <mxRectangle height="30" width="211" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_6" parent="tbl_CANCELLATION_POLICY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="250" y="160" as="geometry" />
+          <mxGeometry height="26" width="391.2" y="180" as="geometry" />
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_6_cell_0" parent="tbl_CANCELLATION_POLICY_row_6" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="penalty_percentage" vertex="1">
-          <mxGeometry height="26" width="108" as="geometry" />
+          <mxGeometry height="26" width="180" as="geometry">
+            <mxRectangle height="26" width="180" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_6_cell_1" parent="tbl_CANCELLATION_POLICY_row_6" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="NUMERIC(5,2) NOT NULL CHECK 0..100" vertex="1">
-          <mxGeometry height="26" width="142" x="108" as="geometry" />
+          <mxGeometry height="26" width="211" x="180" as="geometry">
+            <mxRectangle height="26" width="211" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_7" parent="tbl_CANCELLATION_POLICY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="250" y="186" as="geometry" />
+          <mxGeometry height="26" width="391.2" y="206" as="geometry" />
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_7_cell_0" parent="tbl_CANCELLATION_POLICY_row_7" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="created_at" vertex="1">
-          <mxGeometry height="26" width="108" as="geometry" />
+          <mxGeometry height="26" width="180" as="geometry">
+            <mxRectangle height="26" width="180" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="tbl_CANCELLATION_POLICY_row_7_cell_1" parent="tbl_CANCELLATION_POLICY_row_7" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="TIMESTAMP" vertex="1">
-          <mxGeometry height="26" width="142" x="108" as="geometry" />
+        <mxCell id="tbl_CANCELLATION_POLICY_row_7_cell_1" parent="tbl_CANCELLATION_POLICY_row_7" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="&lt;span&gt;&lt;/span&gt;&lt;code dir=&quot;ltr&quot;&gt;TIMESTAMPTZ&lt;/code&gt;&lt;span&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="26" width="211" x="180" as="geometry">
+            <mxRectangle height="26" width="211" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_8" parent="tbl_CANCELLATION_POLICY" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="250" y="212" as="geometry" />
+          <mxGeometry height="26" width="391.2" y="232" as="geometry" />
         </mxCell>
         <mxCell id="tbl_CANCELLATION_POLICY_row_8_cell_0" parent="tbl_CANCELLATION_POLICY_row_8" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="updated_at" vertex="1">
-          <mxGeometry height="26" width="108" as="geometry" />
+          <mxGeometry height="26" width="180" as="geometry">
+            <mxRectangle height="26" width="180" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="tbl_CANCELLATION_POLICY_row_8_cell_1" parent="tbl_CANCELLATION_POLICY_row_8" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="TIMESTAMP" vertex="1">
-          <mxGeometry height="26" width="142" x="108" as="geometry" />
+        <mxCell id="tbl_CANCELLATION_POLICY_row_8_cell_1" parent="tbl_CANCELLATION_POLICY_row_8" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="&lt;span&gt;&lt;/span&gt;&lt;code dir=&quot;ltr&quot;&gt;TIMESTAMPTZ&lt;/code&gt;&lt;span&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="26" width="211" x="180" as="geometry">
+            <mxRectangle height="26" width="211" as="alternateBounds" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="tbl_BOOKING" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fillColor=none;strokeColor=#4f6b85;html=1;whiteSpace=wrap;overflow=hidden;" vertex="1">
           <mxGeometry height="420" width="330" x="1115" y="516.44" as="geometry" />

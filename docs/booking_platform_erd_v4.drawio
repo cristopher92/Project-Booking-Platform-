@@ -163,7 +163,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_ROLE" parent="1" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fillColor=none;strokeColor=#4f6b85;html=1;whiteSpace=wrap;overflow=hidden;" vertex="1">
-          <mxGeometry height="112" width="230" x="-150" y="248" as="geometry" />
+          <mxGeometry height="86" width="230" x="-150" y="248" as="geometry" />
         </mxCell>
         <mxCell id="tbl_ROLE_row_0" parent="tbl_ROLE" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
           <mxGeometry height="30" width="230" as="geometry" />
@@ -200,19 +200,6 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_ROLE_row_2_cell_1" parent="tbl_ROLE_row_2" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="VARCHAR(30) NOT NULL UNIQUE" vertex="1">
-          <mxGeometry height="26" width="131" x="99" as="geometry">
-            <mxRectangle height="26" width="131" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="tbl_ROLE_row_3" parent="tbl_ROLE" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="230" y="82" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_ROLE_row_3_cell_0" parent="tbl_ROLE_row_3" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="value" vertex="1">
-          <mxGeometry height="26" width="99" as="geometry">
-            <mxRectangle height="26" width="99" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="tbl_ROLE_row_3_cell_1" parent="tbl_ROLE_row_3" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="ADMIN / HOST / USER" vertex="1">
           <mxGeometry height="26" width="131" x="99" as="geometry">
             <mxRectangle height="26" width="131" as="alternateBounds" />
           </mxGeometry>

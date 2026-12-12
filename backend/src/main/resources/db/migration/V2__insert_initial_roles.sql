@@ -1,0 +1,1 @@
+INSERT INTO app_role (name) VALUES ('ADMIN'), ('HOST'), ('USER');

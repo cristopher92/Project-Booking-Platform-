@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="ChatGPT">
   <diagram id="booking-platform-erd" name="Booking Platform ERD">
-    <mxGraphModel dx="4260" dy="2468" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3200" pageHeight="2000" math="0" shadow="0">
+    <mxGraphModel dx="4728" dy="2674" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3200" pageHeight="2000" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -8,7 +8,7 @@
           <mxGeometry height="473.56" width="800" x="-260" y="36.44" as="geometry" />
         </mxCell>
         <mxCell id="area_property" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;align=left;verticalAlign=top;fillColor=#eaf5ec;strokeColor=#9aa7b2;fontColor=#34495e;dashed=1;spacingLeft=14;spacingTop=10;fontStyle=1;" value="PROPERTY&amp;nbsp;" vertex="1">
-          <mxGeometry height="1150" width="1550" x="540" y="-790" as="geometry" />
+          <mxGeometry height="1188" width="1540" x="550" y="-790" as="geometry" />
         </mxCell>
         <mxCell id="area_comms" parent="1" style="whiteSpace=wrap;html=1;fontSize=16;align=left;verticalAlign=top;fillColor=#f4eef8;strokeColor=#9aa7b2;fontColor=#34495e;dashed=1;spacingLeft=14;spacingTop=10;fontStyle=1;" value="COMMUNICATION" vertex="1">
           <mxGeometry height="530" width="840" x="-380" y="-510" as="geometry" />
@@ -1909,27 +1909,27 @@
         <mxCell id="Je7Vh0m19sYdg3oXzSxo-13" edge="1" parent="1" source="tbl_PROPERTY_AMENITY" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.129;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=ERone;endFill=0;startArrow=ERzeroToMany;startFill=0;" target="tbl_PROPERTY">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="Je7Vh0m19sYdg3oXzSxo-19" edge="1" parent="1" source="tbl_BOOKING" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=-0.003;exitY=0.185;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;exitPerimeter=0;endArrow=ERone;endFill=0;startArrow=ERzeroToMany;startFill=0;" target="tbl_USER">
+        <mxCell id="Je7Vh0m19sYdg3oXzSxo-19" edge="1" parent="1" source="tbl_BOOKING_row_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=ERone;endFill=0;startArrow=ERzeroToMany;startFill=0;" target="tbl_USER">
           <mxGeometry relative="1" x="-0.0069" as="geometry">
             <mxPoint x="529.9999999999985" y="-58.479999999999166" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="Je7Vh0m19sYdg3oXzSxo-21" edge="1" parent="1" source="tbl_CANCELLATION_POLICY" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.18;exitDx=0;exitDy=0;entryX=0;entryY=0.251;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=ERzeroToMany;endFill=0;startArrow=ERone;startFill=0;" target="tbl_BOOKING">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="Je7Vh0m19sYdg3oXzSxo-21" edge="1" parent="1" source="tbl_CANCELLATION_POLICY" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.18;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=ERzeroToMany;endFill=0;startArrow=ERone;startFill=0;" target="tbl_BOOKING_row_4">
+          <mxGeometry relative="1" x="0.0462" as="geometry" />
         </mxCell>
-        <mxCell id="Je7Vh0m19sYdg3oXzSxo-23" edge="1" parent="1" source="tbl_BOOKING_ITEM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.301;exitDx=0;exitDy=0;entryX=1.001;entryY=0.147;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=ERone;endFill=0;startArrow=ERoneToMany;startFill=0;" target="tbl_BOOKING">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="Je7Vh0m19sYdg3oXzSxo-23" edge="1" parent="1" source="tbl_BOOKING_ITEM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.301;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=ERone;endFill=0;startArrow=ERoneToMany;startFill=0;" target="tbl_BOOKING_row_1">
+          <mxGeometry relative="1" x="-0.043" as="geometry" />
         </mxCell>
         <mxCell id="Je7Vh0m19sYdg3oXzSxo-24" edge="1" parent="1" source="tbl_UNIT_AVAILABILITY" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1.006;exitY=0.354;exitDx=0;exitDy=0;entryX=0.006;entryY=0.171;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;exitPerimeter=0;endArrow=ERzeroToMany;endFill=0;startArrow=ERone;startFill=0;" target="tbl_BOOKABLE_UNIT">
           <mxGeometry relative="1" x="-0.0647" as="geometry" />
         </mxCell>
-        <mxCell id="Je7Vh0m19sYdg3oXzSxo-25" edge="1" parent="1" source="tbl_BOOKING" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=ERzeroToMany;endFill=0;startArrow=ERone;startFill=0;entryX=0;entryY=0.21;entryDx=0;entryDy=0;exitX=0.003;exitY=0.136;exitDx=0;exitDy=0;exitPerimeter=0;" target="tbl_PAYMENT">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="Je7Vh0m19sYdg3oXzSxo-25" edge="1" parent="1" source="tbl_BOOKING_row_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=ERzeroToMany;endFill=0;startArrow=ERone;startFill=0;entryX=0;entryY=0.21;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="tbl_PAYMENT">
+          <mxGeometry relative="1" x="0.0244" as="geometry">
             <mxPoint x="1110.9" y="556.44" as="sourcePoint" />
             <mxPoint x="1030.9" y="1016.44" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="Je7Vh0m19sYdg3oXzSxo-30" edge="1" parent="1" source="tbl_BOOKING" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1.001;exitY=0.12;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;exitPerimeter=0;endArrow=ERzeroToOne;endFill=0;startArrow=ERone;startFill=0;entryX=0.004;entryY=0.343;entryDx=0;entryDy=0;entryPerimeter=0;" target="tbl_REVIEW">
+        <mxCell id="Je7Vh0m19sYdg3oXzSxo-30" edge="1" parent="1" source="tbl_BOOKING_row_1" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=ERzeroToOne;endFill=0;startArrow=ERone;startFill=0;entryX=0.004;entryY=0.343;entryDx=0;entryDy=0;entryPerimeter=0;" target="tbl_REVIEW">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1426.3200000000006" y="498.7350000000001" as="sourcePoint" />
             <mxPoint x="1550" y="486.442" as="targetPoint" />
@@ -1944,8 +1944,8 @@
         <mxCell id="Je7Vh0m19sYdg3oXzSxo-38" edge="1" parent="1" source="tbl_CONVERSATION" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=-0.001;entryY=0.121;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;libavoidRouting=1;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;" target="tbl_PROPERTY">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="428" y="-155" />
-              <mxPoint x="428" y="7.7" />
+              <mxPoint x="428" y="-183" />
+              <mxPoint x="428" y="11" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -2028,8 +2028,8 @@
         <mxCell id="edge_BOOKABLE_UNIT_COMPONENT_PARENT" edge="1" parent="1" source="tbl_BOOKABLE_UNIT_COMPONENT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;fontSize=10;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;startArrow=ERzeroToMany;startFill=0;endArrow=ERone;endFill=0;libavoidRouting=1;" target="tbl_BOOKABLE_UNIT" value="parent_unit_id">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="2040" y="-409" />
-              <mxPoint x="2040" y="-172" />
+              <mxPoint x="2060" y="-409" />
+              <mxPoint x="2060" y="-172" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -2073,6 +2073,12 @@
         <mxCell id="tbl_BOOKABLE_UNIT_AMENITY_row_2_cell_1" parent="tbl_BOOKABLE_UNIT_AMENITY_row_2" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="BIGINT → AMENITY.id" vertex="1">
           <mxGeometry height="26" width="151" x="114" as="geometry">
             <mxRectangle height="26" width="151" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jyT9T9_AEhAfWrESzX4n-36" edge="1" parent="1" source="tbl_BOOKING_row_2" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;jettySize=auto;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=ERone;endFill=0;startArrow=ERzeroToMany;startFill=0;" target="tbl_PROPERTY_row_1" value="">
+          <mxGeometry relative="1" width="120" x="-0.0433" as="geometry">
+            <mxPoint x="1090" y="340" as="sourcePoint" />
+            <mxPoint x="1210" y="340" as="targetPoint" />
           </mxGeometry>
         </mxCell>
       </root>

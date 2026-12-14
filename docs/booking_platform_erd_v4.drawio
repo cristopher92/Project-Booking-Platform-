@@ -1116,7 +1116,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="tbl_BOOKING_ITEM" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fillColor=none;strokeColor=#4f6b85;html=1;whiteSpace=wrap;overflow=hidden;" vertex="1">
-          <mxGeometry height="228" width="300" x="1550" y="710" as="geometry" />
+          <mxGeometry height="202" width="300" x="1550" y="710" as="geometry" />
         </mxCell>
         <mxCell id="tbl_BOOKING_ITEM_row_0" parent="tbl_BOOKING_ITEM" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
           <mxGeometry height="30" width="300" y="28" as="geometry" />
@@ -1170,21 +1170,8 @@
             <mxRectangle height="40" width="171" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="tbl_BOOKING_ITEM_row_4" parent="tbl_BOOKING_ITEM" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="300" y="150" as="geometry" />
-        </mxCell>
-        <mxCell id="tbl_BOOKING_ITEM_row_4_cell_0" parent="tbl_BOOKING_ITEM_row_4" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="currency" vertex="1">
-          <mxGeometry height="26" width="129" as="geometry">
-            <mxRectangle height="26" width="129" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="tbl_BOOKING_ITEM_row_4_cell_1" parent="tbl_BOOKING_ITEM_row_4" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="VARCHAR(3) NOT NULL" vertex="1">
-          <mxGeometry height="26" width="171" x="129" as="geometry">
-            <mxRectangle height="26" width="171" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="tbl_BOOKING_ITEM_row_5" parent="tbl_BOOKING_ITEM" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="300" y="176" as="geometry" />
+          <mxGeometry height="26" width="300" y="150" as="geometry" />
         </mxCell>
         <mxCell id="tbl_BOOKING_ITEM_row_5_cell_0" parent="tbl_BOOKING_ITEM_row_5" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="subtotal_amount" vertex="1">
           <mxGeometry height="26" width="129" as="geometry">
@@ -1197,7 +1184,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_BOOKING_ITEM_row_6" parent="tbl_BOOKING_ITEM" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="300" y="202" as="geometry" />
+          <mxGeometry height="26" width="300" y="176" as="geometry" />
         </mxCell>
         <mxCell id="tbl_BOOKING_ITEM_row_6_cell_0" parent="tbl_BOOKING_ITEM_row_6" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="unit_name_snapshot" vertex="1">
           <mxGeometry height="26" width="129" as="geometry">

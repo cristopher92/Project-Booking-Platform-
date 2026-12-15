@@ -5,6 +5,8 @@ import com.deidda.booking_platform.enums.UserStatus;
 import jakarta.persistence.*;
 
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name="app_user")
@@ -12,6 +14,7 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private Long id;
 
     @Column(name="first_name", nullable = false, unique = false, length = 100)
@@ -37,11 +40,15 @@ public class User {
     @Column(name = "user_status", nullable = false, unique = false, length = 20)
     private UserStatus userStatus = UserStatus.ACTIVE;
 
-    @Column(name = "created_at")
+    @Column(name = "created_at", insertable = false, updatable = false)
     private OffsetDateTime createdAt;
 
     @Column(name = "updated_at")
     private OffsetDateTime updatedAt;
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.REMOVE)
+    private List<UserRole> userRoles = new ArrayList<>();
+
 
 
     public User(String firstName, String lastName, String email, String password, String phone, HostStatus hostStatus) {
@@ -135,11 +142,16 @@ public class User {
         this.updatedAt = updatedAt;
     }
 
+    public List<UserRole> getUserRoles() {
+        return userRoles;
+    }
+
+    public void setUserRoles(List<UserRole> userRoles) {
+        this.userRoles = userRoles;
+    }
+
     @Override
     public String toString() {
-        return "User{" + "id=" + id + ", firstName='" + firstName + '\'' + ", lastName='" + lastName
-                + '\'' + ", email='" + email + '\'' + ", phone='" + phone + '\''
-                + ", hostStatus='" + hostStatus + '\'' + ", userStatus='"
-                + userStatus + '\'' + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + '}';
+        return "User{" + "userStatus=" + userStatus + ", hostStatus=" + hostStatus + ", phone='" + phone + '\'' + ", email='" + email + '\'' + ", lastName='" + lastName + '\'' + ", firstName='" + firstName + '\'' + '}';
     }
 }

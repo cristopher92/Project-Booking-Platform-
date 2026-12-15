@@ -13,6 +13,5 @@ public record UserResponse(
         String phone,
         UserStatus userStatus,
         HostStatus hostStatus,
-        OffsetDateTime createdAt
-) {
+        OffsetDateTime createdAt) {
 }

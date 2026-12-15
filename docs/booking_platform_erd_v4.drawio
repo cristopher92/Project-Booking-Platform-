@@ -163,45 +163,45 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_ROLE" parent="1" style="shape=table;startSize=0;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fillColor=none;strokeColor=#4f6b85;html=1;whiteSpace=wrap;overflow=hidden;" vertex="1">
-          <mxGeometry height="86" width="230" x="-150" y="248" as="geometry" />
+          <mxGeometry height="102" width="260" x="-150" y="248" as="geometry" />
         </mxCell>
         <mxCell id="tbl_ROLE_row_0" parent="tbl_ROLE" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="30" width="230" as="geometry" />
+          <mxGeometry height="30" width="260" as="geometry" />
         </mxCell>
         <mxCell id="tbl_ROLE_row_0_cell_0" parent="tbl_ROLE_row_0" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#d8e6f1;strokeColor=#4f6b85;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=12;" value="ROLE" vertex="1">
-          <mxGeometry height="30" width="99" as="geometry">
-            <mxRectangle height="30" width="99" as="alternateBounds" />
+          <mxGeometry height="30" width="112" as="geometry">
+            <mxRectangle height="30" width="112" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_ROLE_row_0_cell_1" parent="tbl_ROLE_row_0" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#d8e6f1;strokeColor=#4f6b85;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;fontSize=12;" value="" vertex="1">
-          <mxGeometry height="30" width="131" x="99" as="geometry">
-            <mxRectangle height="30" width="131" as="alternateBounds" />
+          <mxGeometry height="30" width="148" x="112" as="geometry">
+            <mxRectangle height="30" width="148" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_ROLE_row_1" parent="tbl_ROLE" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="230" y="30" as="geometry" />
+          <mxGeometry height="26" width="260" y="30" as="geometry" />
         </mxCell>
         <mxCell id="tbl_ROLE_row_1_cell_0" parent="tbl_ROLE_row_1" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="PK id" vertex="1">
-          <mxGeometry height="26" width="99" as="geometry">
-            <mxRectangle height="26" width="99" as="alternateBounds" />
+          <mxGeometry height="26" width="112" as="geometry">
+            <mxRectangle height="26" width="112" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_ROLE_row_1_cell_1" parent="tbl_ROLE_row_1" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="BIGINT" vertex="1">
-          <mxGeometry height="26" width="131" x="99" as="geometry">
-            <mxRectangle height="26" width="131" as="alternateBounds" />
+          <mxGeometry height="26" width="148" x="112" as="geometry">
+            <mxRectangle height="26" width="148" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_ROLE_row_2" parent="tbl_ROLE" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="26" width="230" y="56" as="geometry" />
+          <mxGeometry height="46" width="260" y="56" as="geometry" />
         </mxCell>
         <mxCell id="tbl_ROLE_row_2_cell_0" parent="tbl_ROLE_row_2" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="name" vertex="1">
-          <mxGeometry height="26" width="99" as="geometry">
-            <mxRectangle height="26" width="99" as="alternateBounds" />
+          <mxGeometry height="46" width="112" as="geometry">
+            <mxRectangle height="46" width="112" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="tbl_ROLE_row_2_cell_1" parent="tbl_ROLE_row_2" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="VARCHAR(30) NOT NULL UNIQUE" vertex="1">
-          <mxGeometry height="26" width="131" x="99" as="geometry">
-            <mxRectangle height="26" width="131" as="alternateBounds" />
+        <mxCell id="tbl_ROLE_row_2_cell_1" parent="tbl_ROLE_row_2" style="shape=partialRectangle;html=1;whiteSpace=wrap;overflow=hidden;connectable=0;fillColor=#ffffff;strokeColor=#c5ced6;align=left;verticalAlign=middle;spacingLeft=6;fontSize=10;" value="VARCHAR(30) NOT NULL UNIQUE ADMIN/HOST/USER" vertex="1">
+          <mxGeometry height="46" width="148" x="112" as="geometry">
+            <mxRectangle height="46" width="148" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_USER_ROLE" parent="1" style="shape=table;startSize=4;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fillColor=none;strokeColor=#4f6b85;html=1;whiteSpace=wrap;overflow=hidden;" vertex="1">

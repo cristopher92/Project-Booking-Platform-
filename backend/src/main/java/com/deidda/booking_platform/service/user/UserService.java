@@ -5,13 +5,11 @@ import com.deidda.booking_platform.dto.user.response.UserResponse;
 import com.deidda.booking_platform.entity.Role;
 import com.deidda.booking_platform.entity.User;
 import com.deidda.booking_platform.entity.UserRole;
+import com.deidda.booking_platform.entity.UserRoleId;
 import com.deidda.booking_platform.enums.HostStatus;
 import com.deidda.booking_platform.enums.RoleName;
 import com.deidda.booking_platform.enums.UserStatus;
-import com.deidda.booking_platform.exception.user.EmailAlreadyExistEsception;
-import com.deidda.booking_platform.exception.user.PhoneAlreadyExistEsception;
-import com.deidda.booking_platform.exception.user.RoleNotFoundException;
-import com.deidda.booking_platform.exception.user.UserNotFoundException;
+import com.deidda.booking_platform.exception.user.*;
 import com.deidda.booking_platform.repository.RoleRepository;
 import com.deidda.booking_platform.repository.UserRepository;
 import com.deidda.booking_platform.repository.UserRoleRepository;
@@ -112,6 +110,14 @@ public class UserService {
         if (userRequest == null) {
             throw new IllegalArgumentException("UserRegistrationRequest cannot be null");
         }
+        String firstName = userRequest.firstName();
+        if (firstName == null || firstName.isBlank()) {
+            throw new IllegalArgumentException("Invalid first name");
+        }
+        String lastName = userRequest.lastName();
+        if (lastName == null || lastName.isBlank()) {
+            throw new IllegalArgumentException("Invalid last name");
+        }
         String email = userRequest.email();
         if ( email== null || email.isBlank()) {
             throw new IllegalArgumentException("Invalid email");
@@ -132,8 +138,8 @@ public class UserService {
 
         String encryptPassword = passwordEncoder.encode(password);
         User user = new User(
-                userRequest.firstName(),
-                userRequest.lastName(),
+                firstName,
+                lastName,
                 email,
                 encryptPassword,
                 phone,
@@ -146,19 +152,55 @@ public class UserService {
 
         User savedUser =  userRepository.save(user);
 
-        UserRole userRole = new UserRole(role);
-
-        savedUser.addUserRole(userRole);
-
-        userRoleRepository.save(userRole);
+        addRoleToUser(savedUser.getId(), RoleName.USER);
 
         return mapUserToUserResponse(savedUser);
     }
 
 
+    @Transactional
+    public UserResponse requestHostUpgrade(Long userId) {
+        if (userId == null || userId <= 0) {
+            throw new IllegalArgumentException("Invalid user id");
+        }
 
-    //TODO aggiungere metodo per assegnare un ruolo.
+        User user = userRepository.findById(userId).orElseThrow(
+                () -> new UserNotFoundException("User not found with id: " + userId)
+        );
 
+        if (user.getHostStatus() != null) {
+            throw new IllegalStateException("Host request already exists for user: " + userId);
+        }
+
+        user.setHostStatus(HostStatus.PENDING);
+        userRepository.save(user);
+        addRoleToUser(userId, RoleName.HOST);
+
+        return mapUserToUserResponse(user);
+    }
+
+
+
+
+    @Transactional
+    public boolean addRoleToUser(Long userId, RoleName roleName) {
+        Role role  = roleRepository.findByName(roleName).orElseThrow(
+                () -> new RoleNotFoundException("Role not found: " + roleName )
+        );
+
+        User user = userRepository.findById(userId).orElseThrow(
+                () -> new UserNotFoundException("User not found with id: " + userId)
+        );
+        UserRoleId userRoleId = new UserRoleId(user.getId(), role.getId());
+        if (userRoleRepository.existsById(userRoleId)) {
+            throw new UserRoleAlreadyExistException("User already has this role");
+        }
+        UserRole userRole = new UserRole(role);
+        user.addUserRole(userRole);
+        userRoleRepository.save(userRole);
+        return true;
+
+    }
 
 
     private UserResponse mapUserToUserResponse(User user) {

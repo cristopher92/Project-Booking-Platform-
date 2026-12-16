@@ -24,9 +24,8 @@ public class UserRole {
     @Column(name = "assigned_at", insertable = false, updatable = false)
     private OffsetDateTime assignedAt;
 
-    public UserRole(Role role, User user) {
+    public UserRole(Role role) {
         this.role = role;
-        this.user = user;
     }
 
     protected UserRole() {}

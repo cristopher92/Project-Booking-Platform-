@@ -2,31 +2,42 @@ package com.deidda.booking_platform.service.user;
 
 import com.deidda.booking_platform.dto.user.request.UserRegistrationRequest;
 import com.deidda.booking_platform.dto.user.response.UserResponse;
+import com.deidda.booking_platform.entity.Role;
 import com.deidda.booking_platform.entity.User;
+import com.deidda.booking_platform.entity.UserRole;
 import com.deidda.booking_platform.enums.HostStatus;
+import com.deidda.booking_platform.enums.RoleName;
 import com.deidda.booking_platform.enums.UserStatus;
 import com.deidda.booking_platform.exception.user.EmailAlreadyExistEsception;
 import com.deidda.booking_platform.exception.user.PhoneAlreadyExistEsception;
+import com.deidda.booking_platform.exception.user.RoleNotFoundException;
 import com.deidda.booking_platform.exception.user.UserNotFoundException;
+import com.deidda.booking_platform.repository.RoleRepository;
 import com.deidda.booking_platform.repository.UserRepository;
+import com.deidda.booking_platform.repository.UserRoleRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 
 
 @Service
 public class UserService {
+
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final RoleRepository roleRepository;
+    private final UserRoleRepository userRoleRepository;
 
 
-    /**
-     * Creates a user service backed by the given repository.
-     *
-     * @param userRepository repository used to retrieve users
-     */
-    public UserService(UserRepository userRepository) {
+
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, RoleRepository roleRepository, UserRoleRepository userRoleRepository) {
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.roleRepository = roleRepository;
+        this.userRoleRepository = userRoleRepository;
     }
 
 
@@ -96,7 +107,8 @@ public class UserService {
                 .map(this::mapUserToUserResponse);
     }
 
-    public User saveUser(UserRegistrationRequest userRequest) {
+    @Transactional
+    public UserResponse createUser(UserRegistrationRequest userRequest) {
         if (userRequest == null) {
             throw new IllegalArgumentException("UserRegistrationRequest cannot be null");
         }
@@ -118,17 +130,36 @@ public class UserService {
             throw new IllegalArgumentException("Invalid password");
         }
 
-        //TODO mettere encrypt
-        //String encryptPassword =
+        String encryptPassword = passwordEncoder.encode(password);
+        User user = new User(
+                userRequest.firstName(),
+                userRequest.lastName(),
+                email,
+                encryptPassword,
+                phone,
+                null
+        );
 
-        /*
-        TODO 5	Salvataggio User	UserRepository
-	    Recupero ruolo USER	RoleRepository
-	    Creazione UserRole	Service
-	    Salvataggio UserRole	UserRoleRepository
-        Conversione User → UserResponse	Mapper privato
-         */
+        Role role  = roleRepository.findByName(RoleName.USER).orElseThrow(
+                () -> new RoleNotFoundException("Role not found: 'User'" )
+        );
+
+        User savedUser =  userRepository.save(user);
+
+        UserRole userRole = new UserRole(role);
+
+        savedUser.addUserRole(userRole);
+
+        userRoleRepository.save(userRole);
+
+        return mapUserToUserResponse(savedUser);
     }
+
+
+
+    //TODO aggiungere metodo per assegnare un ruolo.
+
+
 
     private UserResponse mapUserToUserResponse(User user) {
         return new UserResponse(

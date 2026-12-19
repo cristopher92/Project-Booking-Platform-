@@ -13,12 +13,14 @@ import com.deidda.booking_platform.exception.user.*;
 import com.deidda.booking_platform.repository.RoleRepository;
 import com.deidda.booking_platform.repository.UserRepository;
 import com.deidda.booking_platform.repository.UserRoleRepository;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Locale;
+import java.util.Objects;
 
 
 @Service
@@ -44,11 +46,12 @@ public class UserService {
      *************************/
 
     /**
-     * Restituisce una pagina di tutti gli utenti.
-     * @param pageable impostazioni di paginazione e ordinamento
-     * @return pagina degli utenti convertiti in risposte
-     * @throws IllegalArgumentException se {@code pageable} è {@code null}
+     * Returns a page of all users.
+     * @param pageable pagination and sorting settings
+     * @return a page of users mapped to responses
+     * @throws IllegalArgumentException if {@code pageable} is {@code null}
      */
+    @Transactional(readOnly = true)
     public Page<UserResponse> findAll(Pageable pageable) {
         if (pageable == null) {
             throw new IllegalArgumentException("Pageable cannot be null");
@@ -58,12 +61,13 @@ public class UserService {
     }
 
     /**
-     * Restituisce una pagina degli utenti associati al ruolo indicato.
-     * @param role ruolo da usare come filtro
-     * @param pageable impostazioni di paginazione e ordinamento
-     * @return pagina degli utenti con il ruolo indicato
-     * @throws IllegalArgumentException se {@code role} o {@code pageable} è {@code null}
+     * Returns a page of users assigned to the specified role.
+     * @param role the role to filter by
+     * @param pageable pagination and sorting settings
+     * @return a page of users assigned to the specified role
+     * @throws IllegalArgumentException if {@code role} or {@code pageable} is {@code null}
      */
+    @Transactional(readOnly = true)
     public Page<UserResponse> findAllByRole(Role role, Pageable pageable) {
         if (role == null) {
             throw new IllegalArgumentException("Role cannot be null");
@@ -76,12 +80,13 @@ public class UserService {
 
 
     /**
-     * Restituisce una pagina degli utenti con lo stato host indicato.
-     * @param hostStatus stato host da usare come filtro
-     * @param pageable impostazioni di paginazione e ordinamento
-     * @return pagina degli utenti con lo stato host indicato
-     * @throws IllegalArgumentException se {@code hostStatus} o {@code pageable} è {@code null}
+     * Returns a page of users with the specified host status.
+     * @param hostStatus the host status to filter by
+     * @param pageable pagination and sorting settings
+     * @return a page of users with the specified host status
+     * @throws IllegalArgumentException if {@code hostStatus} or {@code pageable} is {@code null}
      */
+    @Transactional(readOnly = true)
     public Page<UserResponse> findAllByHostStatus(HostStatus hostStatus, Pageable pageable) {
         if (hostStatus == null) {
             throw new IllegalArgumentException("Host status cannot be null");
@@ -94,12 +99,13 @@ public class UserService {
     }
 
     /**
-     * Restituisce una pagina degli utenti con lo stato account indicato.
-     * @param userStatus stato account da usare come filtro
-     * @param pageable impostazioni di paginazione e ordinamento
-     * @return pagina degli utenti con lo stato account indicato
-     * @throws IllegalArgumentException se {@code userStatus} o {@code pageable} è {@code null}
+     * Returns a page of users with the specified account status.
+     * @param userStatus the account status to filter by
+     * @param pageable pagination and sorting settings
+     * @return a page of users with the specified account status
+     * @throws IllegalArgumentException if {@code userStatus} or {@code pageable} is {@code null}
      */
+    @Transactional(readOnly = true)
     public Page<UserResponse> findAllByUserStatus(UserStatus userStatus, Pageable pageable) {
         if (userStatus == null) {
             throw new IllegalArgumentException("User status cannot be null");
@@ -112,11 +118,11 @@ public class UserService {
     }
 
     /**
-     * Aggiorna lo stato host dell'utente identificato.
-     * @param id identificativo positivo dell'utente
-     * @param hostStatus nuovo stato host
-     * @throws IllegalArgumentException se l'ID non è positivo o lo stato è {@code null}
-     * @throws UserNotFoundException se l'utente non esiste
+     * Updates the host status of the specified user.
+     * @param id the user's positive identifier
+     * @param hostStatus the new host status
+     * @throws IllegalArgumentException if the ID is not positive or the status is {@code null}
+     * @throws UserNotFoundException if the user does not exist
      */
     @Transactional
     public void updateHostStatus(Long id, HostStatus hostStatus) {
@@ -128,17 +134,16 @@ public class UserService {
                 () -> new UserNotFoundException("User not found with id: " + id)
         );
         user.setHostStatus(hostStatus);
-        userRepository.save(user);
     }
 
 
 
     /**
-     * Aggiorna lo stato dell'account dell'utente identificato.
-     * @param id identificativo positivo dell'utente
-     * @param userStatus nuovo stato dell'account
-     * @throws IllegalArgumentException se l'ID non è positivo o lo stato è {@code null}
-     * @throws UserNotFoundException se l'utente non esiste
+     * Updates the account status of the specified user.
+     * @param id the user's positive identifier
+     * @param userStatus the new account status
+     * @throws IllegalArgumentException if the ID is not positive or the status is {@code null}
+     * @throws UserNotFoundException if the user does not exist
      */
     @Transactional
     public void updateUserStatus(Long id, UserStatus userStatus) {
@@ -150,7 +155,6 @@ public class UserService {
                 () -> new UserNotFoundException("User not found with id: " + id)
         );
         user.setUserStatus(userStatus);
-        userRepository.save(user);
     }
 
 
@@ -162,6 +166,7 @@ public class UserService {
      * @throws IllegalArgumentException if {@code id} is {@code null} or not positive
      * @throws UserNotFoundException if no user with the given ID exists
      */
+    @Transactional(readOnly = true)
     public UserResponse findById(Long id) {
         if (id == null || id <= 0) {
             throw new IllegalArgumentException("Invalid id");
@@ -172,18 +177,20 @@ public class UserService {
     }
 
     /**
-     * Cerca un utente tramite indirizzo email.
-     * @param email indirizzo email da cercare
-     * @return dati dell'utente trovato
-     * @throws IllegalArgumentException se l'email è {@code null} o vuota
-     * @throws UserNotFoundException se non esiste un utente con quell'email
+     * Finds a user by email address.
+     * @param email the email address to search for
+     * @return the found user's details
+     * @throws IllegalArgumentException if {@code email} is {@code null} or blank
+     * @throws UserNotFoundException if no user with the specified email exists
      */
+    @Transactional(readOnly = true)
     public UserResponse findByEmail(String email) {
         if (email == null || email.isBlank()) {
             throw new IllegalArgumentException("Invalid email");
         }
-        User user = userRepository.findByEmail(email).orElseThrow(
-                () -> new UserNotFoundException("User not found with email: " + email)
+        String normalizedEmail = normalizeEmail(email);
+        User user = userRepository.findByEmail(normalizedEmail).orElseThrow(
+                () -> new UserNotFoundException("User not found with email: " + normalizedEmail)
         );
 
         return mapUserToUserResponse(user);
@@ -192,18 +199,20 @@ public class UserService {
 
 
     /**
-     * Cerca un utente tramite numero di telefono.
-     * @param phone numero di telefono da cercare
-     * @return dati dell'utente trovato
-     * @throws IllegalArgumentException se il numero è {@code null} o vuoto
-     * @throws UserNotFoundException se non esiste un utente con quel numero
+     * Finds a user by phone number.
+     * @param phone the phone number to search for
+     * @return the found user's details
+     * @throws IllegalArgumentException if {@code phone} is {@code null} or blank
+     * @throws UserNotFoundException if no user with the specified phone number exists
      */
+    @Transactional(readOnly = true)
     public UserResponse findByPhone(String phone) {
         if (phone == null || phone.isBlank()) {
             throw new IllegalArgumentException("Invalid phone number");
         }
-        User user = userRepository.findByPhone(phone).orElseThrow(
-                () -> new UserNotFoundException("User not found with phone: " + phone)
+        String normalizedPhone = normalizePhone(phone);
+        User user = userRepository.findByPhone(normalizedPhone).orElseThrow(
+                () -> new UserNotFoundException("User not found with phone: " + normalizedPhone)
         );
         return mapUserToUserResponse(user);
     }
@@ -218,13 +227,13 @@ public class UserService {
      *************************/
 
     /**
-     * Crea un account, codifica la password e assegna il ruolo base.
-     * @param userRequest dati di registrazione
-     * @return dati dell'utente creato
-     * @throws IllegalArgumentException se la richiesta o un campo obbligatorio non è valido
-     * @throws EmailAlreadyExistEsception se l'email è già utilizzata
-     * @throws PhoneAlreadyExistEsception se il telefono è già utilizzato
-     * @throws RoleNotFoundException se il ruolo base non è configurato
+     * Creates an account, encodes the password, and assigns the default role.
+     * @param userRequest the registration details
+     * @return the created user's details
+     * @throws IllegalArgumentException if the request or a required field is invalid
+     * @throws EmailAlreadyExistEsception if the email address is already in use
+     * @throws PhoneAlreadyExistEsception if the phone number is already in use
+     * @throws RoleNotFoundException if the default role is not configured
      */
     @Transactional
     public UserResponse createUser(UserRegistrationRequest userRequest) {
@@ -240,16 +249,16 @@ public class UserService {
             throw new IllegalArgumentException("Invalid last name");
         }
         String email = userRequest.email();
-        if ( email== null || email.isBlank()) {
+        if (email == null || email.isBlank()) {
             throw new IllegalArgumentException("Invalid email");
         }
+        email = normalizeEmail(email);
         if (userRepository.existsByEmail(email)) {
             throw new EmailAlreadyExistEsception(email);
         }
         String phone = userRequest.phone();
-        if ( phone == null || phone.isBlank()) {
-            phone = null;
-        } else if ( userRepository.existsByPhone(phone)) {
+        phone = normalizePhone(phone);
+        if (phone != null && userRepository.existsByPhone(phone)) {
             throw new PhoneAlreadyExistEsception(phone);
         }
         String password = userRequest.password();
@@ -276,13 +285,13 @@ public class UserService {
 
 
     /**
-     * Registra una richiesta di abilitazione host e assegna il relativo ruolo.
-     * @param userId identificativo positivo dell'utente
-     * @return dati aggiornati dell'utente
-     * @throws IllegalArgumentException se l'identificativo non è positivo
-     * @throws UserNotFoundException se l'utente non esiste
-     * @throws IllegalStateException se esiste già una richiesta o uno stato host
-     * @throws RoleNotFoundException se il ruolo host non è configurato
+     * Submits a host upgrade request and assigns the corresponding role.
+     * @param userId the user's positive identifier
+     * @return the updated user's details
+     * @throws IllegalArgumentException if the identifier is not positive
+     * @throws UserNotFoundException if the user does not exist
+     * @throws IllegalStateException if a host request or status already exists
+     * @throws RoleNotFoundException if the host role is not configured
      */
     @Transactional
     public UserResponse requestHostUpgrade(Long userId) {
@@ -299,25 +308,24 @@ public class UserService {
         }
 
         user.setHostStatus(HostStatus.PENDING);
-        userRepository.save(user);
         addRoleToUser(userId, RoleName.HOST);
 
         return mapUserToUserResponse(user);
     }
 
     /**
-     * Elimina l'utente identificato.
-     * @param id identificativo positivo dell'utente
-     * @throws IllegalArgumentException se l'identificativo non è positivo
-     * @throws UserNotFoundException se l'utente non esiste
+     * Deletes the specified user.
+     * @param id the user's positive identifier
+     * @throws IllegalArgumentException if the identifier is not positive
+     * @throws UserNotFoundException if the user does not exist
      */
     @Transactional
     public void deleteUserByID(Long id) {
         validateUserId(id);
-        if (!userRepository.existsById(id)) {
-            throw new UserNotFoundException("User not found with id: " + id);
-        }
-        userRepository.deleteById(id);
+        User user = userRepository.findById(id).orElseThrow(
+                () -> new UserNotFoundException("User not found with id: " + id)
+        );
+        userRepository.delete(user);
     }
 
 
@@ -331,12 +339,13 @@ public class UserService {
 
 
     /**
-     * Aggiorna il nome dell'utente.
-     * @param id identificativo positivo dell'utente
-     * @param name nuovo nome, non nullo né vuoto
-     * @throws IllegalArgumentException se l'ID o il nome non è valido
-     * @throws UserNotFoundException se l'utente non esiste
+     * Updates the user's first name.
+     * @param id the user's positive identifier
+     * @param name the new first name; must not be {@code null} or blank
+     * @throws IllegalArgumentException if the ID or name is invalid
+     * @throws UserNotFoundException if the user does not exist
      */
+    @Transactional
     public void updateFirstName(Long id, String name){
         validateUserId(id);
         if (name == null || name.isBlank()) {
@@ -346,16 +355,16 @@ public class UserService {
                 () -> new UserNotFoundException("User not found with id: " + id)
         );
         user.setFirstName(name);
-        userRepository.save(user);
     }
 
     /**
-     * Aggiorna il cognome dell'utente.
-     * @param id identificativo positivo dell'utente
-     * @param name nuovo cognome, non nullo né vuoto
-     * @throws IllegalArgumentException se l'ID o il cognome non è valido
-     * @throws UserNotFoundException se l'utente non esiste
+     * Updates the user's last name.
+     * @param id the user's positive identifier
+     * @param name the new last name; must not be {@code null} or blank
+     * @throws IllegalArgumentException if the ID or last name is invalid
+     * @throws UserNotFoundException if the user does not exist
      */
+    @Transactional
     public void updateLastName(Long id, String name){
         validateUserId(id);
         if (name == null || name.isBlank()) {
@@ -365,42 +374,59 @@ public class UserService {
                 () -> new UserNotFoundException("User not found with id: " + id)
         );
         user.setLastName(name);
-        userRepository.save(user);
     }
 
     /**
-     * Aggiorna l'indirizzo email dell'utente.
-     * @param id identificativo positivo dell'utente
-     * @param email nuovo indirizzo email, non nullo né vuoto
-     * @throws IllegalArgumentException se l'ID o l'email non è valido
-     * @throws UserNotFoundException se l'utente non esiste
+     * Updates the user's email address.
+     * @param id the user's positive identifier
+     * @param email the new email address; must not be {@code null} or blank
+     * @throws IllegalArgumentException if the ID or email address is invalid
+     * @throws UserNotFoundException if the user does not exist
      */
+    @Transactional
     public void updateEmail(Long id, String email){
         validateUserId(id);
         if (email == null || email.isBlank()) {
             throw new IllegalArgumentException("Invalid email");
         }
+        email = normalizeEmail(email);
+
         User user = userRepository.findById(id).orElseThrow(
                 () -> new UserNotFoundException("User not found with id: " + id)
         );
+        if (user.getEmail().equals(email)){
+            return;
+        }
+        if (userRepository.existsByEmail(email)) {
+            throw new EmailAlreadyExistEsception(email);
+        }
+
         user.setEmail(email);
-        userRepository.save(user);
     }
 
     /**
-     * Aggiorna il numero di telefono dell'utente; {@code null} rimuove il numero.
-     * @param id identificativo positivo dell'utente
-     * @param phone nuovo numero, oppure {@code null}
-     * @throws IllegalArgumentException se l'identificativo non è positivo
-     * @throws UserNotFoundException se l'utente non esiste
+     * Updates the user's phone number; {@code null} removes the number.
+     * @param id the user's positive identifier
+     * @param phone the new phone number, or {@code null}
+     * @throws IllegalArgumentException if the identifier is not positive
+     * @throws UserNotFoundException if the user does not exist
      */
+    @Transactional
     public void updatePhone(Long id, String phone){
         validateUserId(id);
+        phone = normalizePhone(phone);
+
         User user = userRepository.findById(id).orElseThrow(
                 () -> new UserNotFoundException("User not found with id: " + id)
         );
+
+        if (Objects.equals(user.getPhone(), phone)){
+            return;
+        }
+        if (phone != null && userRepository.existsByPhone(phone)) {
+            throw new PhoneAlreadyExistEsception(phone);
+        }
         user.setPhone(phone);
-        userRepository.save(user);
     }
 
 
@@ -410,9 +436,9 @@ public class UserService {
      *************************/
 
     /**
-     * Converte un'entità utente nel DTO restituito dal service.
-     * @param user entità da convertire
-     * @return rappresentazione DTO dell'utente
+     * Converts a user entity to the DTO returned by the service.
+     * @param user the entity to convert
+     * @return the user's DTO representation
      */
     private UserResponse mapUserToUserResponse(User user) {
         return new UserResponse(
@@ -428,9 +454,9 @@ public class UserService {
     }
 
     /**
-     * Verifica che l'identificativo utente sia presente e positivo.
-     * @param id identificativo da verificare
-     * @throws IllegalArgumentException se l'ID è {@code null} o non positivo
+     * Validates that the user identifier is present and positive.
+     * @param id the identifier to validate
+     * @throws IllegalArgumentException if the ID is {@code null} or not positive
      */
     private void validateUserId(Long id) {
         if (id == null || id <= 0) {
@@ -438,18 +464,33 @@ public class UserService {
         }
     }
 
+    private String normalizeEmail(String email) {
+        return email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private String normalizePhone(String phone) {
+        if (phone == null) {
+            return null;
+        }
+        String normalizedPhone = phone.trim();
+        return normalizedPhone.isEmpty() ? null : normalizedPhone;
+    }
+
 
     /**
-     * Associa un ruolo all'utente.
-     * @param userId identificativo dell'utente
-     * @param roleName nome del ruolo da assegnare
-     * @return {@code true} se l'associazione è stata salvata
-     * @throws RoleNotFoundException se il ruolo non esiste
-     * @throws UserNotFoundException se l'utente non esiste
-     * @throws UserRoleAlreadyExistException se l'utente possiede già il ruolo
+     * Assigns a role to a user.
+     * @param userId the user's identifier
+     * @param roleName the name of the role to assign
+     * @throws RoleNotFoundException if the role does not exist
+     * @throws UserNotFoundException if the user does not exist
+     * @throws UserRoleAlreadyExistException if the user already has the role
      */
     @Transactional
-    public boolean addRoleToUser(Long userId, RoleName roleName) {
+    public void addRoleToUser(Long userId, RoleName roleName) {
+        validateUserId(userId);
+        if (roleName == null) {
+            throw new IllegalArgumentException("Role name cannot be null");
+        }
         Role role  = roleRepository.findByName(roleName).orElseThrow(
                 () -> new RoleNotFoundException("Role not found: " + roleName )
         );
@@ -464,7 +505,6 @@ public class UserService {
         UserRole userRole = new UserRole(role);
         user.addUserRole(userRole);
         userRoleRepository.save(userRole);
-        return true;
 
     }
 

@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" agent="ChatGPT">
   <diagram id="booking-platform-erd" name="Booking Platform ERD">
-    <mxGraphModel dx="4728" dy="2674" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3200" pageHeight="2000" math="0" shadow="0">
+    <mxGraphModel dx="5034" dy="2777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3200" pageHeight="2000" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -1613,7 +1613,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="tbl_NOTIFICATION" parent="1" style="shape=table;startSize=28;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fillColor=none;strokeColor=#4f6b85;html=1;whiteSpace=wrap;overflow=hidden;" vertex="1">
-          <mxGeometry height="240" width="220" x="-170" y="-510" as="geometry" />
+          <mxGeometry height="240" width="220" x="-170" y="-530" as="geometry" />
         </mxCell>
         <mxCell id="tbl_NOTIFICATION_row_0" parent="tbl_NOTIFICATION" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;html=1;whiteSpace=wrap;" value="" vertex="1">
           <mxGeometry height="30" width="220" y="28" as="geometry" />
@@ -2135,7 +2135,13 @@
           <mxGeometry relative="1" x="-0.0508" as="geometry" />
         </mxCell>
         <mxCell id="Je7Vh0m19sYdg3oXzSxo-11" edge="1" parent="1" source="tbl_BOOKABLE_UNIT" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.002;exitY=0.3;exitDx=0;exitDy=0;entryX=0.067;entryY=-0.006;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=ERone;endFill=0;startArrow=ERzeroToMany;startFill=0;exitPerimeter=0;" target="tbl_PROPERTY">
-          <mxGeometry relative="1" x="0.089" as="geometry" />
+          <mxGeometry relative="1" x="0.089" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="-282.4" />
+              <mxPoint x="1100" y="-60" />
+              <mxPoint x="1131.5" y="-60" />
+            </Array>
+          </mxGeometry>
         </mxCell>
         <mxCell id="Je7Vh0m19sYdg3oXzSxo-12" edge="1" parent="1" source="tbl_PROPERTY_IMAGE" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.997;exitY=0.3;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;exitPerimeter=0;entryX=-0.002;entryY=0.145;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=ERone;endFill=0;startArrow=ERzeroToMany;startFill=0;" target="tbl_PROPERTY">
           <mxGeometry relative="1" x="0.0505" as="geometry">

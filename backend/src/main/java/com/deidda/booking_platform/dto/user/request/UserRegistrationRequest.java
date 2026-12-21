@@ -19,7 +19,7 @@ public record UserRegistrationRequest(
         String email,
 
         @NotBlank
-        @Size(max = 255)
+        @Size(min = 8, max = 255)
         String password,
 
         @Size(max = 30)

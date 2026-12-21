@@ -1,0 +1,12 @@
+package com.deidda.booking_platform.enums;
+
+public enum ErrorCode {
+    USER_NOT_FOUND,
+    EMAIL_ALREADY_EXISTS,
+    PHONE_ALREADY_EXISTS,
+    INVALID_REQUEST,
+    RESOURCE_CONFLICT,
+    ROLE_NOT_FOUND,
+    USER_ROLE_ALREADY_EXISTS,
+    INTERNAL_SERVER_ERROR
+}

@@ -62,19 +62,26 @@ public class UserService {
 
     /**
      * Returns a page of users assigned to the specified role.
-     * @param role the role to filter by
+     * @param roleName the role name to filter by
      * @param pageable pagination and sorting settings
      * @return a page of users assigned to the specified role
-     * @throws IllegalArgumentException if {@code role} or {@code pageable} is {@code null}
+     * @throws IllegalArgumentException if {@code roleName} or {@code pageable} is {@code null}
+     * @throws RoleNotFoundException if the role is not configured
      */
     @Transactional(readOnly = true)
-    public Page<UserResponse> findAllByRole(Role role, Pageable pageable) {
-        if (role == null) {
-            throw new IllegalArgumentException("Role cannot be null");
+    public Page<UserResponse> findAllByRole(RoleName roleName, Pageable pageable) {
+        if (roleName == null) {
+            throw new IllegalArgumentException("Role name cannot be null");
         }
         if (pageable == null) {
             throw new IllegalArgumentException("Pageable cannot be null");
         }
+
+        Role role = roleRepository.findByName(roleName)
+                .orElseThrow(() -> new RoleNotFoundException(
+                        "Role not found: " + roleName
+                ));
+
         return userRoleRepository.findAllByRole(role, pageable).map(this::mapUserToUserResponse);
     }
 
@@ -231,8 +238,8 @@ public class UserService {
      * @param userRequest the registration details
      * @return the created user's details
      * @throws IllegalArgumentException if the request or a required field is invalid
-     * @throws EmailAlreadyExistEsception if the email address is already in use
-     * @throws PhoneAlreadyExistEsception if the phone number is already in use
+     * @throws EmailAlreadyExistException if the email address is already in use
+     * @throws PhoneAlreadyExistException if the phone number is already in use
      * @throws RoleNotFoundException if the default role is not configured
      */
     @Transactional
@@ -254,12 +261,12 @@ public class UserService {
         }
         email = normalizeEmail(email);
         if (userRepository.existsByEmail(email)) {
-            throw new EmailAlreadyExistEsception(email);
+            throw new EmailAlreadyExistException(email);
         }
         String phone = userRequest.phone();
         phone = normalizePhone(phone);
         if (phone != null && userRepository.existsByPhone(phone)) {
-            throw new PhoneAlreadyExistEsception(phone);
+            throw new PhoneAlreadyExistException(phone);
         }
         String password = userRequest.password();
         if ( password == null || password.isBlank()) {
@@ -398,7 +405,7 @@ public class UserService {
             return;
         }
         if (userRepository.existsByEmail(email)) {
-            throw new EmailAlreadyExistEsception(email);
+            throw new EmailAlreadyExistException(email);
         }
 
         user.setEmail(email);
@@ -424,7 +431,7 @@ public class UserService {
             return;
         }
         if (phone != null && userRepository.existsByPhone(phone)) {
-            throw new PhoneAlreadyExistEsception(phone);
+            throw new PhoneAlreadyExistException(phone);
         }
         user.setPhone(phone);
     }

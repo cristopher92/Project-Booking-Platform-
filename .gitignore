@@ -1,3 +1,11 @@
 .env
 
 report.txt
+
+
+# JWT RSA keys
+/secrets/
+
+# Frontend
+/frontend/node_modules/
+/frontend/dist/

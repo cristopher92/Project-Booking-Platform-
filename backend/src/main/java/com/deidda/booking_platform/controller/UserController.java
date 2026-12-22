@@ -2,9 +2,11 @@ package com.deidda.booking_platform.controller;
 
 import com.deidda.booking_platform.dto.user.request.UserRegistrationRequest;
 import com.deidda.booking_platform.dto.user.response.UserResponse;
+import com.deidda.booking_platform.entity.User;
 import com.deidda.booking_platform.enums.HostStatus;
 import com.deidda.booking_platform.enums.RoleName;
 import com.deidda.booking_platform.enums.UserStatus;
+import com.deidda.booking_platform.repository.UserRepository;
 import com.deidda.booking_platform.service.user.UserService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -14,6 +16,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,10 +35,12 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserController {
 
     private final UserService userService;
+    private final UserRepository userRepository;
 
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, UserRepository userRepository) {
         this.userService = userService;
+        this.userRepository = userRepository;
     }
 
 

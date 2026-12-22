@@ -43,7 +43,7 @@ public class User {
     @Column(name = "created_at", insertable = false, updatable = false)
     private OffsetDateTime createdAt;
 
-    @Column(name = "updated_at")
+    @Column(name = "updated_at", nullable = false)
     private OffsetDateTime updatedAt;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.REMOVE)
@@ -61,6 +61,16 @@ public class User {
     }
 
     public User() {}
+
+    @PrePersist
+    protected void onCreate() {
+        updatedAt = OffsetDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = OffsetDateTime.now();
+    }
 
     public Long getId() {
         return id;

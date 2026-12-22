@@ -13,6 +13,8 @@ import com.deidda.booking_platform.exception.user.*;
 import com.deidda.booking_platform.repository.RoleRepository;
 import com.deidda.booking_platform.repository.UserRepository;
 import com.deidda.booking_platform.repository.UserRoleRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

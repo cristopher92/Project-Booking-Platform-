@@ -1,24 +1,26 @@
-package com.deidda.booking_platform.controller.authenticate;
+package com.deidda.booking_platform.controller.auth;
 
 import com.deidda.booking_platform.dto.auth.request.LoginRequest;
-import com.deidda.booking_platform.dto.user.response.UserResponse;
+import com.deidda.booking_platform.dto.auth.response.LoginResponse;
 import com.deidda.booking_platform.service.AuthenticationService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/auth")
-public class AuthenticateController {
+@RequestMapping("/api/auth")
+public class AuthenticationController {
 
     private final AuthenticationService authenticationService;
 
-    public AuthenticateController(AuthenticationService authenticationService) {
+    public AuthenticationController(AuthenticationService authenticationService) {
         this.authenticationService = authenticationService;
     }
-/*
+
+    /** Authenticates a user and returns an access token. */
     @PostMapping("/login")
-    public UserResponse login(@Valid @RequestBody LoginRequest loginRequest) {
+    public LoginResponse login(@Valid @RequestBody LoginRequest loginRequest) {
+        int a = 2;
        return  this.authenticationService.login(loginRequest.email(), loginRequest.password());
     }
-*/
+
 }

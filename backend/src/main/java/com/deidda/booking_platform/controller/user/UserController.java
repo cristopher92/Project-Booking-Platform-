@@ -1,8 +1,7 @@
-package com.deidda.booking_platform.controller;
+package com.deidda.booking_platform.controller.user;
 
 import com.deidda.booking_platform.dto.user.request.UserRegistrationRequest;
 import com.deidda.booking_platform.dto.user.response.UserResponse;
-import com.deidda.booking_platform.entity.User;
 import com.deidda.booking_platform.enums.HostStatus;
 import com.deidda.booking_platform.enums.RoleName;
 import com.deidda.booking_platform.enums.UserStatus;
@@ -16,7 +15,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

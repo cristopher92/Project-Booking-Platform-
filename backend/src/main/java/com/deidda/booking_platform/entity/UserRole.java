@@ -30,34 +30,42 @@ public class UserRole {
 
     protected UserRole() {}
 
+    /** Returns the composite identifier. */
     public UserRoleId getId() {
         return id;
     }
 
+    /** Sets the composite identifier. */
     public void setId(UserRoleId id) {
         this.id = id;
     }
 
+    /** Returns the associated user. */
     public User getUser() {
         return user;
     }
 
+    /** Sets the associated user. */
     public void setUser(User user) {
         this.user = user;
     }
 
+    /** Returns the associated role. */
     public Role getRole() {
         return role;
     }
 
+    /** Sets the associated role. */
     public void setRole(Role role) {
         this.role = role;
     }
 
+    /** Returns the assignment timestamp. */
     public OffsetDateTime getAssignedAt() {
         return assignedAt;
     }
 
+    /** Returns a string representation of the role assignment. */
     @Override
     public String toString() {
         return "UserRole{" +

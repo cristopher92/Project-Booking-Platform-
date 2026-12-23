@@ -34,6 +34,7 @@ public class AuthenticationService {
         this.jwtEncoder = jwtEncoder;
     }
 
+    /** Authenticates credentials and creates a JWT response. */
     @Transactional(readOnly = true)
     public LoginResponse login(String email, String password){
         UsernamePasswordAuthenticationToken token = UsernamePasswordAuthenticationToken.unauthenticated(email, password);
@@ -53,11 +54,8 @@ public class AuthenticationService {
 
     }
 
-    /**
-     * Converts a user entity to the DTO returned by the service.
-     * @param user the entity to convert
-     * @return the user's DTO representation
-     */
+
+    /** Maps a user entity to the public user response. */
     private UserResponse mapUserToUserResponse(User user) {
         return new UserResponse(
                 user.getId(),
@@ -71,6 +69,7 @@ public class AuthenticationService {
         );
     }
 
+    /** Generates a signed JWT containing the user's authorities. */
     private String generateToken(User user) {
 
         Instant now = Instant.now();

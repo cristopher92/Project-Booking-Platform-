@@ -1,4 +1,4 @@
-package com.deidda.booking_platform.service.security;
+package com.deidda.booking_platform.security;
 
 import com.deidda.booking_platform.entity.User;
 import com.deidda.booking_platform.enums.UserStatus;
@@ -11,9 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
-/**
- * Loads application users from the repository for Spring Security authentication.
- */
+
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 
@@ -49,6 +47,7 @@ public class CustomUserDetailsService implements UserDetailsService {
                 .build();
     }
 
+    /** Returns whether the user's account is active. */
     private boolean userIsActive(User user) {
         return user.getUserStatus() == UserStatus.ACTIVE;
     }

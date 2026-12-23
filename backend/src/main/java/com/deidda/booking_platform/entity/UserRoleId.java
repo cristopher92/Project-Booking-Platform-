@@ -20,22 +20,27 @@ public class UserRoleId implements Serializable {
         this.roleId = roleId;
     }
 
+    /** Returns the user identifier in the composite key. */
     public Long getUserId() {
         return userId;
     }
 
+    /** Sets the user identifier in the composite key. */
     public void setUserId(Long userId) {
         this.userId = userId;
     }
 
+    /** Returns the role identifier in the composite key. */
     public Long getRoleId() {
         return roleId;
     }
 
+    /** Sets the role identifier in the composite key. */
     public void setRoleId(Long roleId) {
         this.roleId = roleId;
     }
 
+    /** Compares composite keys by user and role identifiers. */
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
@@ -43,6 +48,7 @@ public class UserRoleId implements Serializable {
         return Objects.equals(userId, that.userId) && Objects.equals(roleId, that.roleId);
     }
 
+    /** Returns the hash code of the composite key. */
     @Override
     public int hashCode() {
         return Objects.hash(userId, roleId);

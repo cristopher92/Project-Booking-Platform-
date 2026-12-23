@@ -27,30 +27,37 @@ public class Role {
     }
     public Role() {}
 
+    /** Returns the role identifier. */
     public Long getId() {
         return id;
     }
 
+    /** Sets the role identifier. */
     public void setId(Long id) {
         this.id = id;
     }
 
+    /** Returns the role name. */
     public RoleName getName() {
         return name;
     }
 
+    /** Sets the role name. */
     public void setName(RoleName name) {
         this.name = name;
     }
 
+    /** Returns the users associated with this role. */
     public List<UserRole> getUserRoles() {
         return userRoles;
     }
 
+    /** Sets the users associated with this role. */
     public void setUserRoles(List<UserRole> userRoles) {
         this.userRoles = userRoles;
     }
 
+    /** Returns a string representation of the role. */
     @Override
     public String toString() {
         return "Role{" + "id=" + id + ", name='" + name + '\'' + '}';

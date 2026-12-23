@@ -5,7 +5,7 @@ import com.deidda.booking_platform.dto.user.response.UserResponse;
 public record LoginResponse(
         String accessToken,
         String tokenType,
-        Long expiresIn,
+        long expiresIn,
         UserResponse user
 ) {
 }

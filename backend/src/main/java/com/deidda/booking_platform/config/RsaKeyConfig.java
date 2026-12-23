@@ -22,6 +22,7 @@ public class RsaKeyConfig {
         this.jwtProperties = jwtProperties;
     }
 
+    /** Loads and creates the RSA private key used for signing tokens. */
     @Bean
     public RSAPrivateKey rsaPrivateKey() {
         try {
@@ -37,6 +38,7 @@ public class RsaKeyConfig {
         }
     }
 
+    /** Loads and creates the RSA public key used for validating tokens. */
     @Bean
     public RSAPublicKey rsaPublicKey() {
         try {
@@ -52,18 +54,21 @@ public class RsaKeyConfig {
         }
     }
 
+    /** Reads and decodes the configured private key. */
     private byte[] loadPrivateKey() throws IOException {
         String privateKey = Files.readString(jwtProperties.privateKeyPath());
 
         return Base64.getDecoder().decode(normalizeKey(privateKey, "PRIVATE"));
     }
 
+    /** Reads and decodes the configured public key. */
     private byte[] loadPublicKey() throws IOException {
         String publicKey = Files.readString(jwtProperties.publicKeyPath());
 
         return Base64.getDecoder().decode(normalizeKey(publicKey, "PUBLIC"));
     }
 
+    /** Removes the PEM envelope and whitespace from a key. */
     private String normalizeKey(String key, String type) {
         if (key == null || key.isBlank()) {
             throw new IllegalArgumentException("PEM key cannot be null or blank");

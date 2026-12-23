@@ -11,6 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -26,6 +27,7 @@ public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
+    /** Builds a problem response for a missing user. */
     @ExceptionHandler(UserNotFoundException.class)
     public ProblemDetail handleUserNotFoundException(UserNotFoundException ex, HttpServletRequest request) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
@@ -41,6 +43,7 @@ public class GlobalExceptionHandler {
 
 
 
+    /** Builds a problem response for invalid request arguments. */
     @ExceptionHandler(IllegalArgumentException.class)
     public ProblemDetail handleIllegalArgument(
             IllegalArgumentException ex,
@@ -59,6 +62,7 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
+    /** Builds a problem response for a duplicate email address. */
     @ExceptionHandler(EmailAlreadyExistException.class)
     public ProblemDetail handleEmailAlreadyExistException(EmailAlreadyExistException ex, HttpServletRequest request) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
@@ -72,6 +76,7 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
+    /** Builds a problem response for a duplicate phone number. */
     @ExceptionHandler(PhoneAlreadyExistException.class)
     public ProblemDetail handlePhoneAlreadyExistException(PhoneAlreadyExistException ex, HttpServletRequest request) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
@@ -85,6 +90,7 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
+    /** Builds a problem response for missing role configuration. */
     @ExceptionHandler(RoleNotFoundException.class)
     public ProblemDetail handleRoleNotFoundException(RoleNotFoundException ex, HttpServletRequest request) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
@@ -98,6 +104,7 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
+    /** Builds a problem response for a duplicate user-role assignment. */
     @ExceptionHandler(UserRoleAlreadyExistException.class)
     public ProblemDetail handleUserRoleAlreadyExistException(UserRoleAlreadyExistException ex, HttpServletRequest request) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
@@ -111,6 +118,7 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
+    /** Builds a problem response containing field-level validation errors. */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleMethodArgumentNotValidException(MethodArgumentNotValidException ex, HttpServletRequest request) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
@@ -136,6 +144,7 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
+    /** Builds a problem response for an incorrectly typed request parameter. */
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ProblemDetail handleMethodArgumentTypeMismatch(
             MethodArgumentTypeMismatchException ex,
@@ -154,6 +163,7 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
+    /** Builds a problem response for a conflicting application state. */
     @ExceptionHandler(IllegalStateException.class)
     public ProblemDetail handleIllegalState(
             IllegalStateException ex,
@@ -172,6 +182,7 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
+    /** Builds a generic problem response for unexpected failures. */
     @ExceptionHandler(Exception.class)
     public ProblemDetail handleException(Exception ex, HttpServletRequest request) {
         log.error("Unexpected error while processing {}", request.getRequestURI(), ex);
@@ -188,4 +199,21 @@ public class GlobalExceptionHandler {
     }
 
 
+    /** Builds a problem response for failed authentication. */
+    @ExceptionHandler(AuthenticationException.class)
+    public ProblemDetail handleAuthenticationException(
+            AuthenticationException ex,
+            HttpServletRequest request) {
+
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED,
+                "Invalid email or password"
+        );
+
+        problem.setTitle("Authentication failed");
+        problem.setType(URI.create("/problems/authentication-failed"));
+        problem.setInstance(URI.create(request.getRequestURI()));
+
+        return problem;
+    }
 }

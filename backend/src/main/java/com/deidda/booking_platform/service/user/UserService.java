@@ -473,10 +473,12 @@ public class UserService {
         }
     }
 
+    /** Normalizes an email address for storage and lookup. */
     private String normalizeEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
     }
 
+    /** Normalizes a phone number and converts blank values to {@code null}. */
     private String normalizePhone(String phone) {
         if (phone == null) {
             return null;

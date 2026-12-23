@@ -9,6 +9,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRoleRepository extends JpaRepository<UserRole, UserRoleId> {
+    /** Checks whether a user-role assignment exists. */
     boolean existsById(UserRoleId id);
+    /** Returns users assigned to a role. */
     Page<User> findAllByRole(Role role, Pageable pageable);
 }

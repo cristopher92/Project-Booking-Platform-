@@ -8,6 +8,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 @SpringBootApplication
 public class BookingPlatformApplication {
 
+	/** Starts the Spring Boot application. */
 	public static void main(String[] args) {
 		SpringApplication.run(BookingPlatformApplication.class, args);
 	}

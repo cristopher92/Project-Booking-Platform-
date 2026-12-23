@@ -12,11 +12,17 @@ import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
 
+    /** Finds a user by email address. */
     Optional<User> findByEmail(String email);
+    /** Finds a user by phone number. */
     Optional<User> findByPhone(String phone);
+    /** Returns users filtered by host status. */
     Page<User> findByHostStatus(HostStatus hostStatus,  Pageable pageable);
+    /** Returns users filtered by account status. */
     Page<User> findByUserStatus(UserStatus userStatus,   Pageable pageable);
+    /** Checks whether an email address is already registered. */
     boolean existsByEmail(String email);
+    /** Checks whether a phone number is already registered. */
     boolean existsByPhone(String phone);
 
 }

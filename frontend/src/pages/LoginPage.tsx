@@ -1,19 +1,16 @@
-import { Link } from 'react-router-dom'
+import AuthLayout from '../components/layout/AuthLayout'
+import LoginForm from '../features/auth/components/LoginForm'
 
-function LoginPage() {
+import positanoImage from '../assets/images/positano.png'
+
+export default function LoginPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6">
-      <h1 className="text-4xl font-bold text-teal-800">
-        Accedi
-      </h1>
-
-      <p>Pagina di login</p>
-
-      <Link to="/" className="text-teal-800 underline">
-        Torna alla homepage
-      </Link>
-    </main>
+    <AuthLayout
+      backgroundImage={positanoImage}
+      title="Il viaggio continua."
+      location="Positano, Italia"
+    >
+      <LoginForm />
+    </AuthLayout>
   )
 }
-
-export default LoginPage

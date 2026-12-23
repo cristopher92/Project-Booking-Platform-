@@ -1,0 +1,54 @@
+@layer base {
+  body {
+    @apply min-h-screen bg-background font-sans text-body antialiased;
+
+    margin: 0;
+    min-width: 320px;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  h1 {
+    @apply text-3xl font-bold md:text-title;
+  }
+
+  h2 {
+    @apply text-2xl font-bold md:text-subtitle;
+  }
+
+  h3 {
+    @apply text-xl font-semibold;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+
+  label {
+    @apply font-semibold;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply font-sans;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-info;
+  }
+
+  ::selection {
+    @apply bg-secondary text-primary;
+  }
+}

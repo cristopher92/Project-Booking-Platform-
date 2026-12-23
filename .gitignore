@@ -11,3 +11,6 @@ report.txt
 /frontend/dist/
 /backend/src/main/resources/keys/
 /secrets/
+
+# Node.js dependencies
+node_modules/

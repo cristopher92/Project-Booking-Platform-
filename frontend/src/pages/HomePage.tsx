@@ -1,34 +1,38 @@
 import { Link } from 'react-router-dom'
-import { Compass } from 'lucide-react'
+
+import Logo from '../components/shared/Logo'
 
 function HomePage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-6">
+    <main className="flex-center min-h-svh bg-background px-6">
       <div className="w-full max-w-md text-center">
 
-        <div className="mb-6 flex justify-center">
-          <Compass size={64} className="text-teal-800" />
+        <div className="flex-center mb-6">
+          <Logo
+            size={64}
+            showText={false}
+          />
         </div>
 
-        <h1 className="text-4xl font-bold text-slate-900">
+        <h1 className="text-heading">
           Booking Platform
         </h1>
 
-        <p className="mt-4 text-lg text-slate-500">
+        <p className="mt-4 text-lg text-muted">
           Il tuo prossimo viaggio inizia qui.
         </p>
 
         <div className="mt-10 flex flex-col gap-4">
           <Link
             to="/login"
-            className="rounded-xl bg-teal-800 px-6 py-3 font-semibold text-white transition-colors hover:bg-teal-900"
+            className="btn btn-primary"
           >
             Accedi
           </Link>
 
           <Link
             to="/register"
-            className="rounded-xl border-2 border-teal-800 px-6 py-3 font-semibold text-teal-800 transition-colors hover:bg-teal-50"
+            className="btn btn-outline"
           >
             Registrati
           </Link>

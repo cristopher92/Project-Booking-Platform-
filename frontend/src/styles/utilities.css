@@ -1,0 +1,28 @@
+@utility flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@utility flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@utility page-container {
+  width: 100%;
+  max-width: var(--container-content);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@utility glass {
+  background-color: rgb(255 255 255 / 10%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgb(255 255 255 / 15%);
+}
+
+@utility text-shadow-hero {
+  text-shadow: 0 4px 20px rgb(0 0 0 / 35%);
+}

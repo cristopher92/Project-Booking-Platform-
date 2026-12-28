@@ -1,0 +1,104 @@
+@layer components {
+  .auth-card {
+    @apply w-full max-w-auth rounded-card border border-white/20 bg-primary/90 p-5 text-white shadow-panel backdrop-blur-xl sm:p-8;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-button border border-transparent px-5 py-3 font-semibold transition-colors disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-light;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-primary hover:bg-secondary-light;
+  }
+
+  .btn-outline {
+    @apply border-primary text-primary hover:bg-primary hover:text-white;
+  }
+
+  .btn-danger {
+    @apply bg-danger text-white hover:bg-red-700;
+  }
+
+  .btn-sm {
+    @apply min-h-9 px-3 py-2 text-sm;
+  }
+
+  .btn-lg {
+    @apply min-h-14 px-6 text-lg;
+  }
+
+  .link,
+  .link-dark {
+    @apply font-semibold text-primary underline-offset-4 hover:underline;
+  }
+
+  .link-dark {
+    @apply text-secondary;
+  }
+
+  .form-group {
+    @apply flex min-w-0 flex-col gap-2;
+  }
+
+  .form-label {
+    @apply text-sm text-heading;
+  }
+
+  .form-input {
+    @apply w-full min-w-0 rounded-input border border-border-dark bg-surface px-4 py-3 text-heading transition-colors;
+    @apply placeholder:text-muted focus-visible:border-info aria-invalid:border-danger disabled:opacity-60;
+  }
+
+  .form-input-dark {
+    @apply border-white/45 bg-white/10 text-white placeholder:text-slate-300;
+    @apply focus-visible:border-secondary focus-visible:outline-secondary aria-invalid:border-red-300;
+  }
+
+  .form-error {
+    @apply text-sm text-danger;
+  }
+
+  .form-error-dark {
+    @apply text-sm text-red-200;
+  }
+
+  .alert {
+    @apply rounded-input border p-4 text-sm;
+  }
+
+  .alert-success {
+    @apply border-green-300 bg-green-50 text-green-900;
+  }
+
+  .alert-error {
+    @apply border-red-300 bg-red-50 text-red-900;
+  }
+
+  .alert-warning {
+    @apply border-amber-300 bg-amber-50 text-amber-900;
+  }
+
+  .alert-info {
+    @apply border-blue-300 bg-blue-50 text-blue-800;
+  }
+
+  .alert-success-dark {
+    @apply border-green-400/40 bg-green-500/15 text-green-200;
+  }
+
+  .alert-error-dark {
+    @apply border-red-400/40 bg-red-500/15 text-red-200;
+  }
+
+  .alert-warning-dark {
+    @apply border-amber-400/40 bg-amber-500/15 text-amber-200;
+  }
+
+  .alert-info-dark {
+    @apply border-blue-400/40 bg-blue-500/15 text-blue-200;
+  }
+}

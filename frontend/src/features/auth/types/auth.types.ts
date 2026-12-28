@@ -42,4 +42,15 @@ export interface AuthSession {
   user: AuthenticatedUser
 }
 
+export interface AuthContextValue {
+  user: AuthenticatedUser | null
+  isAuthenticated: boolean
+  isAdmin: boolean
+  isHost: boolean
+  isUser: boolean
+  login: (credentials: LoginRequest) => Promise<void>
+  logout: () => void
+  hasRole: (role: UserRole) => boolean
+}
+
 export type { UserResponse, UserRole }

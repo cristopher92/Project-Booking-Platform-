@@ -1,4 +1,6 @@
-import api from '../../../services/api'
+import type { AxiosInstance } from 'axios'
+
+import { publicApi } from '../../../services/api'
 
 import type {
   LoginRequest,
@@ -6,12 +8,14 @@ import type {
   UserRegistrationRequest,
 } from '../types/auth.types'
 
-import type { UserResponse } from '../../users/types/user.types'
+import type {
+  UserResponse,
+} from '../../users/types/user.types'
 
 export const registerUser = async (
   userData: UserRegistrationRequest,
 ): Promise<UserResponse> => {
-  const { data } = await api.post<UserResponse>(
+  const { data } = await publicApi.post<UserResponse>(
     '/users',
     userData,
   )
@@ -22,7 +26,7 @@ export const registerUser = async (
 export const loginUser = async (
   credentials: LoginRequest,
 ): Promise<LoginResponse> => {
-  const { data } = await api.post<LoginResponse>(
+  const { data } = await publicApi.post<LoginResponse>(
     '/auth/login',
     credentials,
   )
@@ -31,15 +35,10 @@ export const loginUser = async (
 }
 
 export const getCurrentUser = async (
-  accessToken: string,
+  api: AxiosInstance,
 ): Promise<UserResponse> => {
   const { data } = await api.get<UserResponse>(
     '/auth/me',
-    {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-    },
   )
 
   return data

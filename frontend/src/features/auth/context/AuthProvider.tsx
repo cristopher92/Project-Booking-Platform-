@@ -10,6 +10,14 @@ import type { ReactNode } from 'react'
 
 import { useNavigate } from 'react-router-dom'
 
+import {
+  createAuthenticatedApi,
+} from '../../../services/api'
+
+import type {
+  AuthenticatedApi,
+} from '../../../services/api'
+
 import { AuthContext } from './AuthContext'
 
 import {
@@ -23,6 +31,7 @@ import {
 
 import type {
   AuthContextValue,
+  AuthNotificationType,
   AuthSession,
   LoginRequest,
   UserRole,
@@ -32,20 +41,34 @@ interface AuthProviderProps {
   children: ReactNode
 }
 
+interface ActiveSession {
+  session: AuthSession
+  authenticatedApi: AuthenticatedApi
+}
+
 export default function AuthProvider({
   children,
 }: AuthProviderProps) {
   const navigate = useNavigate()
 
-  const [session, setSession] = useState<AuthSession | null>(
+  const [activeSession, setActiveSession] =
+    useState<ActiveSession | null>(null)
+
+  const [notification, setNotification] =
+    useState<AuthNotificationType | null>(null)
+
+  const activeSessionRef = useRef<ActiveSession | null>(
     null,
   )
 
   const loginAttempt = useRef(0)
 
-  const user = session?.user ?? null
+  const user = activeSession?.session.user ?? null
 
-  const isAuthenticated = session !== null
+  const api =
+    activeSession?.authenticatedApi.client ?? null
+
+  const isAuthenticated = activeSession !== null
 
   const hasRole = useCallback(
     (role: UserRole): boolean => {
@@ -58,66 +81,142 @@ export default function AuthProvider({
   const isHost = hasRole('HOST')
   const isUser = hasRole('USER')
 
+  const clearNotification = useCallback(() => {
+    setNotification(null)
+  }, [])
+
+  const endSession = useCallback(
+    (reason: AuthNotificationType | null = null) => {
+      loginAttempt.current += 1
+
+      activeSessionRef.current?.authenticatedApi.dispose()
+
+      activeSessionRef.current = null
+
+      setActiveSession(null)
+      setNotification(reason)
+
+      navigate('/login', {
+        replace: true,
+      })
+    },
+    [navigate],
+  )
+
+  const logout = useCallback(() => {
+    endSession()
+  }, [endSession])
+
   const login = useCallback(
     async (credentials: LoginRequest): Promise<void> => {
       const currentAttempt = ++loginAttempt.current
 
+      setNotification(null)
+
       const loginResponse = await loginUser(credentials)
-
-      const newSession = createAuthSession(loginResponse)
-
-      const currentUser = await getCurrentUser(
-        newSession.accessToken,
-      )
 
       if (currentAttempt !== loginAttempt.current) {
         return
       }
 
-      if (currentUser.id !== newSession.user.id) {
-        throw new Error('Authenticated user mismatch')
-      }
+      const session = createAuthSession(loginResponse)
 
-      if (Date.now() >= newSession.expiresAt) {
-        throw new Error('Authentication session expired')
-      }
+      const authenticatedApi = createAuthenticatedApi({
+        accessToken: session.accessToken,
 
-      setSession({
-        ...newSession,
-        user: {
-          ...currentUser,
-          roles: newSession.user.roles,
+        onUnauthorized: () => {
+          if (
+            activeSessionRef.current?.authenticatedApi !==
+            authenticatedApi
+          ) {
+            return
+          }
+
+          endSession('session-expired')
+        },
+
+        onForbidden: () => {
+          if (
+            activeSessionRef.current?.authenticatedApi !==
+            authenticatedApi
+          ) {
+            return
+          }
+
+          setNotification('forbidden')
         },
       })
+
+      try {
+        const currentUser = await getCurrentUser(
+          authenticatedApi.client,
+        )
+
+        if (currentAttempt !== loginAttempt.current) {
+          authenticatedApi.dispose()
+          return
+        }
+
+        if (currentUser.id !== session.user.id) {
+          throw new Error('Authenticated user mismatch')
+        }
+
+        if (Date.now() >= session.expiresAt) {
+          throw new Error('Authentication session expired')
+        }
+
+        const newActiveSession: ActiveSession = {
+          session: {
+            ...session,
+            user: {
+              ...currentUser,
+              roles: session.user.roles,
+            },
+          },
+          authenticatedApi,
+        }
+
+        activeSessionRef.current?.authenticatedApi.dispose()
+
+        activeSessionRef.current = newActiveSession
+
+        setActiveSession(newActiveSession)
+      } catch {
+        authenticatedApi.dispose()
+
+        throw new Error(
+          'Unable to initialize the authenticated session',
+        )
+      }
     },
-    [],
+    [endSession],
   )
 
-  const logout = useCallback(() => {
-    loginAttempt.current += 1
-
-    setSession(null)
-
-    navigate('/login', {
-      replace: true,
-    })
-  }, [navigate])
-
   useEffect(() => {
-    if (!session) {
+    if (!activeSession) {
       return
     }
 
-    const remainingTime = session.expiresAt - Date.now()
+    const expiresAt = activeSession.session.expiresAt
+
+    const expireSession = () => {
+      if (activeSessionRef.current !== activeSession) {
+        return
+      }
+
+      endSession('session-expired')
+    }
+
+    const remainingTime = expiresAt - Date.now()
 
     const timeoutId = window.setTimeout(
-      logout,
+      expireSession,
       Math.max(remainingTime, 0),
     )
 
     const checkExpiration = () => {
-      if (Date.now() >= session.expiresAt) {
-        logout()
+      if (Date.now() >= expiresAt) {
+        expireSession()
       }
     }
 
@@ -131,35 +230,54 @@ export default function AuthProvider({
     return () => {
       window.clearTimeout(timeoutId)
 
-      window.removeEventListener('focus', checkExpiration)
+      window.removeEventListener(
+        'focus',
+        checkExpiration,
+      )
 
       document.removeEventListener(
         'visibilitychange',
         checkExpiration,
       )
     }
-  }, [session, logout])
+  }, [activeSession, endSession])
+
+  useEffect(() => {
+    return () => {
+      loginAttempt.current += 1
+
+      activeSessionRef.current?.authenticatedApi.dispose()
+
+      activeSessionRef.current = null
+    }
+  }, [])
 
   const value = useMemo<AuthContextValue>(
     () => ({
       user,
+      api,
       isAuthenticated,
       isAdmin,
       isHost,
       isUser,
+      notification,
       login,
       logout,
       hasRole,
+      clearNotification,
     }),
     [
       user,
+      api,
       isAuthenticated,
       isAdmin,
       isHost,
       isUser,
+      notification,
       login,
       logout,
       hasRole,
+      clearNotification,
     ],
   )
 

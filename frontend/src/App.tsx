@@ -1,5 +1,13 @@
 import AppRoutes from './routes/AppRoutes'
 
+import AuthNotification from './features/auth/components/AuthNotification'
+
 export default function App() {
-  return <AppRoutes />
+  return (
+    <>
+      <AuthNotification />
+
+      <AppRoutes />
+    </>
+  )
 }

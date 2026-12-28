@@ -1,3 +1,5 @@
+import type { AxiosInstance } from 'axios'
+
 import type {
   UserResponse,
   UserRole,
@@ -42,15 +44,22 @@ export interface AuthSession {
   user: AuthenticatedUser
 }
 
+export type AuthNotificationType =
+  | 'session-expired'
+  | 'forbidden'
+
 export interface AuthContextValue {
   user: AuthenticatedUser | null
+  api: AxiosInstance | null
   isAuthenticated: boolean
   isAdmin: boolean
   isHost: boolean
   isUser: boolean
+  notification: AuthNotificationType | null
   login: (credentials: LoginRequest) => Promise<void>
   logout: () => void
   hasRole: (role: UserRole) => boolean
+  clearNotification: () => void
 }
 
 export type { UserResponse, UserRole }

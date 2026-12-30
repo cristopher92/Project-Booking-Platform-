@@ -87,7 +87,36 @@ public class SecurityConfig {
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/api/users", "/api/auth/login").permitAll()
+
+                        //public endpoint
+                        .requestMatchers(HttpMethod.POST,
+                                "/api/users",
+                                "/api/auth/login")
+                        .permitAll()
+
+
+                        //check users only for admin
+                        .requestMatchers(HttpMethod.GET,
+                                "/api/users/**")
+                        .hasRole("ADMIN")
+
+
+                        //role management only for admin
+                        .requestMatchers(HttpMethod.POST,
+                                "/api/users/*/roles/*")
+                        .hasRole("ADMIN")
+
+                        // status change only for admin
+                        .requestMatchers(HttpMethod.PATCH,
+                                "/api/users/*/host-status",
+                                "/api/users/*/user-status"
+                        ).hasRole("ADMIN")
+
+                        // delete user only for admin
+                        .requestMatchers(HttpMethod.DELETE, "/api/users/**")
+                        .hasRole("ADMIN")
+
+                        // all other request need authentication
                         .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2

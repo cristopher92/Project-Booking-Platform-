@@ -6,12 +6,15 @@ import com.deidda.booking_platform.exception.user.PhoneAlreadyExistException;
 import com.deidda.booking_platform.exception.user.RoleNotFoundException;
 import com.deidda.booking_platform.exception.user.UserNotFoundException;
 import com.deidda.booking_platform.exception.user.UserRoleAlreadyExistException;
+import com.deidda.booking_platform.exception.user.InvalidPasswordException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -118,6 +121,40 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
+    /** Builds a problem response for an incorrect current password. */
+    @ExceptionHandler(InvalidPasswordException.class)
+    public ProblemDetail handleInvalidPasswordException(
+            InvalidPasswordException ex,
+            HttpServletRequest request) {
+
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                "The current password is incorrect"
+        );
+        problem.setTitle("Invalid password");
+        problem.setType(URI.create("/problems/invalid-password"));
+        problem.setInstance(URI.create(request.getRequestURI()));
+        problem.setProperty("errorCode", ErrorCode.INVALID_PASSWORD.name());
+        return problem;
+    }
+
+    /** Builds a conflict response when a referenced resource cannot be deleted. */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ProblemDetail handleDataIntegrityViolation(
+            DataIntegrityViolationException ex,
+            HttpServletRequest request) {
+
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                "The user cannot be deleted because it is referenced by other resources"
+        );
+        problem.setTitle("Resource has dependencies");
+        problem.setType(URI.create("/problems/resource-dependencies"));
+        problem.setInstance(URI.create(request.getRequestURI()));
+        problem.setProperty("errorCode", ErrorCode.RESOURCE_CONFLICT.name());
+        return problem;
+    }
+
     /** Builds a problem response containing field-level validation errors. */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleMethodArgumentNotValidException(MethodArgumentNotValidException ex, HttpServletRequest request) {
@@ -195,6 +232,23 @@ public class GlobalExceptionHandler {
         problem.setType(URI.create("/problems/internal-server-error"));
         problem.setInstance(URI.create(request.getRequestURI()));
         problem.setProperty("errorCode", ErrorCode.INTERNAL_SERVER_ERROR.name());
+        return problem;
+    }
+
+    /** Builds a problem response for an authenticated user without permission. */
+    @ExceptionHandler(AccessDeniedException.class)
+    public ProblemDetail handleAccessDeniedException(
+            AccessDeniedException ex,
+            HttpServletRequest request) {
+
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.FORBIDDEN,
+                ex.getMessage()
+        );
+        problem.setTitle("Access denied");
+        problem.setType(URI.create("/problems/access-denied"));
+        problem.setInstance(URI.create(request.getRequestURI()));
+        problem.setProperty("errorCode", ErrorCode.ACCESS_DENIED.name());
         return problem;
     }
 

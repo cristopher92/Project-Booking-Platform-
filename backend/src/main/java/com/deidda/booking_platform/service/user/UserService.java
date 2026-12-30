@@ -13,14 +13,15 @@ import com.deidda.booking_platform.exception.user.*;
 import com.deidda.booking_platform.repository.RoleRepository;
 import com.deidda.booking_platform.repository.UserRepository;
 import com.deidda.booking_platform.repository.UserRoleRepository;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import com.deidda.booking_platform.service.security.CurrentUserService;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Objects;
 
@@ -32,14 +33,16 @@ public class UserService {
     private final PasswordEncoder passwordEncoder;
     private final RoleRepository roleRepository;
     private final UserRoleRepository userRoleRepository;
+    private final CurrentUserService currentUserService;
 
 
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, RoleRepository roleRepository, UserRoleRepository userRoleRepository) {
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, RoleRepository roleRepository, UserRoleRepository userRoleRepository, CurrentUserService currentUserService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.roleRepository = roleRepository;
         this.userRoleRepository = userRoleRepository;
+        this.currentUserService = currentUserService;
     }
 
 
@@ -135,6 +138,7 @@ public class UserService {
      */
     @Transactional
     public void updateHostStatus(Long id, HostStatus hostStatus) {
+        requireAdmin();
         validateUserId(id);
         if (hostStatus == null) {
             throw new IllegalArgumentException("Host status cannot be null");
@@ -143,6 +147,9 @@ public class UserService {
                 () -> new UserNotFoundException("User not found with id: " + id)
         );
         user.setHostStatus(hostStatus);
+        if (hostStatus == HostStatus.APPROVED) {
+            assignRoleIfMissing(user, RoleName.HOST);
+        }
     }
 
 
@@ -156,6 +163,7 @@ public class UserService {
      */
     @Transactional
     public void updateUserStatus(Long id, UserStatus userStatus) {
+        requireAdmin();
         validateUserId(id);
         if (userStatus == null) {
             throw new IllegalArgumentException("User status cannot be null");
@@ -271,9 +279,7 @@ public class UserService {
             throw new PhoneAlreadyExistException(phone);
         }
         String password = userRequest.password();
-        if ( password == null || password.isBlank()) {
-            throw new IllegalArgumentException("Invalid password");
-        }
+        validatePassword(password);
 
         String encryptPassword = passwordEncoder.encode(password);
         User user = new User(
@@ -287,14 +293,32 @@ public class UserService {
 
         User savedUser =  userRepository.save(user);
 
-        addRoleToUser(savedUser.getId(), RoleName.USER);
+        assignRoleToUser(savedUser.getId(), RoleName.USER);
 
         return mapUserToUserResponse(savedUser);
     }
 
+    /** Changes the password of the currently authenticated user. */
+    @Transactional
+    public void changeCurrentUserPassword(String currentPassword, String newPassword) {
+        Long currentUserId = currentUserService.getCurrentUserId();
+        validatePassword(currentPassword, false);
+        validatePassword(newPassword);
+
+        User user = userRepository.findById(currentUserId).orElseThrow(
+                () -> new UserNotFoundException("User not found with id: " + currentUserId)
+        );
+
+        if (!passwordEncoder.matches(currentPassword, user.getPassword())) {
+            throw new InvalidPasswordException("The current password is incorrect");
+        }
+
+        user.setPassword(passwordEncoder.encode(newPassword));
+    }
+
 
     /**
-     * Submits a host upgrade request and assigns the corresponding role.
+     * Submits a host upgrade request for later administrative approval.
      * @param userId the user's positive identifier
      * @return the updated user's details
      * @throws IllegalArgumentException if the identifier is not positive
@@ -308,6 +332,10 @@ public class UserService {
             throw new IllegalArgumentException("Invalid user id");
         }
 
+        if (!userId.equals(currentUserService.getCurrentUserId())) {
+            throw new AccessDeniedException("You can only request a host upgrade for your own account");
+        }
+
         User user = userRepository.findById(userId).orElseThrow(
                 () -> new UserNotFoundException("User not found with id: " + userId)
         );
@@ -317,7 +345,6 @@ public class UserService {
         }
 
         user.setHostStatus(HostStatus.PENDING);
-        addRoleToUser(userId, RoleName.HOST);
 
         return mapUserToUserResponse(user);
     }
@@ -330,6 +357,7 @@ public class UserService {
      */
     @Transactional
     public void deleteUserByID(Long id) {
+        requireAdmin();
         validateUserId(id);
         User user = userRepository.findById(id).orElseThrow(
                 () -> new UserNotFoundException("User not found with id: " + id)
@@ -347,16 +375,14 @@ public class UserService {
 
 
 
-    /**
-     * Updates the user's first name.
-     * @param id the user's positive identifier
-     * @param name the new first name; must not be {@code null} or blank
-     * @throws IllegalArgumentException if the ID or name is invalid
-     * @throws UserNotFoundException if the user does not exist
-     */
+
     @Transactional
     public void updateFirstName(Long id, String name){
         validateUserId(id);
+
+        if(!canManageUser(id)){
+            throw new AccessDeniedException("You cannot modify another user's account");
+        }
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Invalid first name");
         }
@@ -376,6 +402,9 @@ public class UserService {
     @Transactional
     public void updateLastName(Long id, String name){
         validateUserId(id);
+        if(!canManageUser(id)){
+            throw new AccessDeniedException("You cannot modify another user's account");
+        }
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Invalid last name");
         }
@@ -395,6 +424,9 @@ public class UserService {
     @Transactional
     public void updateEmail(Long id, String email){
         validateUserId(id);
+        if(!canManageUser(id)){
+            throw new AccessDeniedException("You cannot modify another user's account");
+        }
         if (email == null || email.isBlank()) {
             throw new IllegalArgumentException("Invalid email");
         }
@@ -423,6 +455,9 @@ public class UserService {
     @Transactional
     public void updatePhone(Long id, String phone){
         validateUserId(id);
+        if(!canManageUser(id)){
+            throw new AccessDeniedException("You cannot modify another user's account");
+        }
         phone = normalizePhone(phone);
 
         User user = userRepository.findById(id).orElseThrow(
@@ -487,6 +522,18 @@ public class UserService {
         return normalizedPhone.isEmpty() ? null : normalizedPhone;
     }
 
+    private void validatePassword(String password) {
+        validatePassword(password, true);
+    }
+
+    private void validatePassword(String password, boolean requireMinimumLength) {
+        if (password == null || password.isBlank()
+                || (requireMinimumLength && password.length() < 8)
+                || password.getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new IllegalArgumentException("Invalid password");
+        }
+    }
+
 
     /**
      * Assigns a role to a user.
@@ -498,6 +545,11 @@ public class UserService {
      */
     @Transactional
     public void addRoleToUser(Long userId, RoleName roleName) {
+        requireAdmin();
+        assignRoleToUser(userId, roleName);
+    }
+
+    private void assignRoleToUser(Long userId, RoleName roleName) {
         validateUserId(userId);
         if (roleName == null) {
             throw new IllegalArgumentException("Role name cannot be null");
@@ -517,6 +569,30 @@ public class UserService {
         user.addUserRole(userRole);
         userRoleRepository.save(userRole);
 
+    }
+
+    private void assignRoleIfMissing(User user, RoleName roleName) {
+        Role role = roleRepository.findByName(roleName).orElseThrow(
+                () -> new RoleNotFoundException("Role not found: " + roleName)
+        );
+        UserRoleId userRoleId = new UserRoleId(user.getId(), role.getId());
+        if (userRoleRepository.existsById(userRoleId)) {
+            return;
+        }
+        UserRole userRole = new UserRole(role);
+        user.addUserRole(userRole);
+        userRoleRepository.save(userRole);
+    }
+
+    private boolean canManageUser(Long userId) {
+        return currentUserService.isAdmin()
+                || userId.equals(currentUserService.getCurrentUserId());
+    }
+
+    private void requireAdmin() {
+        if (!currentUserService.isAdmin()) {
+            throw new AccessDeniedException("Administrator authority required");
+        }
     }
 
 

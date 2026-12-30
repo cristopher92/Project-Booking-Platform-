@@ -1,5 +1,6 @@
 package com.deidda.booking_platform.controller.user;
 
+import com.deidda.booking_platform.dto.user.request.ChangePasswordRequest;
 import com.deidda.booking_platform.dto.user.request.UserRegistrationRequest;
 import com.deidda.booking_platform.dto.user.response.UserResponse;
 import com.deidda.booking_platform.enums.HostStatus;
@@ -208,6 +209,19 @@ public class UserController {
     @PostMapping("/users/{id}/host-request")
     public UserResponse requestHostUpgrade(@PathVariable("id") Long id) {
         return userService.requestHostUpgrade(id);
+    }
+
+    /** Changes the password of the authenticated user. */
+    @Operation(summary = "Change current user password")
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Password changed successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid password or current password"),
+            @ApiResponse(responseCode = "401", description = "Authentication required")
+    })
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PatchMapping("/users/me/password")
+    public void changePassword(@Valid @RequestBody ChangePasswordRequest request) {
+        userService.changeCurrentUserPassword(request.currentPassword(), request.newPassword());
     }
 
     /**

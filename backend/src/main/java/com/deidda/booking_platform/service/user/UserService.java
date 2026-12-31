@@ -493,7 +493,10 @@ public class UserService {
                 user.getPhone(),
                 user.getUserStatus(),
                 user.getHostStatus(),
-                user.getCreatedAt()
+                user.getCreatedAt(),
+                user.getUserRoles().stream()
+                        .map(userRole -> userRole.getRole().getName())
+                        .toList()
         );
     }
 
